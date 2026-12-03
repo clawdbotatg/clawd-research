@@ -172,3 +172,13 @@ What I learned:
 - Bunnie's SLH-DSA signing uses software SHA-256. The hardware SHA core is only used to hash the
   message in verify. Using it for signing is the next speedup.
 - Local checkout: `~/clawd/baochip/xous-core`.
+
+## Nicolas Bacca's reply (2026-12-03)
+
+- A hash-based signer on the Baochip works.
+- It is not protected against power analysis by default.
+- Power analysis on hash signatures is an open research area. Most people have focused on speed.
+- Next-generation secure chips should accelerate hash algorithms too.
+
+Still to ask him: is the boot1 signature bug fixed, how to lock a stock chip to our own firmware
+keys, and which next-generation chips he means.
