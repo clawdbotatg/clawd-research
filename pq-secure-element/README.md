@@ -120,3 +120,30 @@ Vitalik posted "A shallow dive into open-source chip design" on 2026-11-26 with 
 - Tropic Square's PQ plans.
 - OTP/eFuse options on GF180 and SKY130.
 - NXP, Infineon, ST post-quantum secure elements (search returned nothing useful).
+
+## Production run (added 2026-12-03)
+
+Austin's real question: a production PQ secure element that many devices use. All numbers here are
+my estimates, not quotes.
+
+Three routes, fastest first:
+
+1. **New firmware on a certified chip that already exists.** The secure chips in today's wallets are
+   small programmable computers (Ledger writes its own OS on ST's ST33). A hash-based signer can be
+   firmware. No new silicon. Needs an NDA and dev kit from ST, NXP, or Infineon. About a year.
+   Catch: closed, and signing is slow without a masked hash core.
+2. **Get an open-chip maker to add it.** OpenTitan (Nuvoton fabs it, masked Keccak already inside)
+   or Tropic Square (Trezor's chip company). They already own the fab relationship, memory, sensors,
+   and test line. We bring the signer design and the demand. 1–2 years.
+3. **Our own chip.** $5–15M, 2–3 years, 10–20 people:
+   - Design: reuse OpenTitan blocks (masked Keccak, entropy, OTP control, lifecycle). License the
+     analog parts: memory, noise source, sensors, pads.
+   - Foundry: a 22–40 nm process with built-in memory (TSMC, GlobalFoundries, UMC). Small companies
+     go through a broker (imec IC-Link, Europractice, GUC, Alchip).
+   - Test chips on a shared shuttle first ($50–300k), attack them in a lab, respin.
+   - Full mask set: about $0.5–2M. After that each chip is well under $1 plus package and test.
+   - Key loading at a secure site, one identity per chip.
+   - Certification (Common Criteria EAL5+/6+): $300k–1M and 9–18 months.
+
+Pick: route 2. Write the open hash-signature block, prove it on OpenTitan or Baochip, then get
+ZeroRISC/Nuvoton or Tropic to ship it. Wallet makers buy the part.
