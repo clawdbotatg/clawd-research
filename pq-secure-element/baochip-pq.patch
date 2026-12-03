@@ -1,8 +1,8 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index eec3589e2..3c14fc7db 100644
+index eec3589e2..28f267530 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -1965,6 +1965,7 @@ dependencies = [
+@@ -1965,11 +1965,13 @@ dependencies = [
   "log",
   "num-derive 0.4.2",
   "num-traits",
@@ -10,7 +10,13 @@ index eec3589e2..3c14fc7db 100644
   "usb-bao1x",
   "utralib 0.1.27",
   "xous 0.9.71 (registry+https://github.com/rust-lang/crates.io-index)",
-@@ -5225,6 +5226,19 @@ version = "0.2.17"
+  "xous-api-log",
+  "xous-api-names",
++ "xous-api-susres 0.9.69",
+  "xous-api-ticktimer",
+  "xous-usb-hid",
+ ]
+@@ -5225,6 +5227,19 @@ version = "0.2.17"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de"
  
@@ -43,13 +49,14 @@ index c0af1deeb..87e793e8d 100644
    "services/swaptest1",
    "services/swaptest2",
 diff --git a/apps-dabao/dabao-console/Cargo.toml b/apps-dabao/dabao-console/Cargo.toml
-index dc9e56a2d..42122c326 100644
+index dc9e56a2d..e52228fda 100644
 --- a/apps-dabao/dabao-console/Cargo.toml
 +++ b/apps-dabao/dabao-console/Cargo.toml
-@@ -33,6 +33,7 @@ arbitrary-int = "1.2"
+@@ -33,6 +33,8 @@ arbitrary-int = "1.2"
  keystore = { path = "../../services/keystore", features = ["board-dabao"] }
  base64 = { version = "0.22.1", default-features = false, features = ["alloc"] }
  crc32fast = "1.5.0"
++susres = { package = "xous-api-susres", path = "../../api/xous-api-susres" }
 +slh-dsa = { path = "../../bao1x-boot/slh-dsa-bao1x", features = ["zeroize"] }
  
  [features]
@@ -82,10 +89,10 @@ index 24de39b6b..adeb272c1 100644
              &mut self.trng_cmd,
 diff --git a/apps-dabao/dabao-console/src/cmds/pq.rs b/apps-dabao/dabao-console/src/cmds/pq.rs
 new file mode 100644
-index 000000000..8fd181b79
+index 000000000..74cacd9fa
 --- /dev/null
 +++ b/apps-dabao/dabao-console/src/cmds/pq.rs
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,56 @@
 +use String;
 +
 +use crate::{CommonEnv, ShellCmdApi};
@@ -130,6 +137,12 @@ index 000000000..8fd181b79
 +    cmd_api!(pq);
 +
 +    fn process(&mut self, args: String, _env: &mut CommonEnv) -> Result<Option<String>, xous::Error> {
++        if args.trim().starts_with("reboot") {
++            let xns = xous_names::XousNames::new().unwrap();
++            let s = susres::Susres::new_without_hook(&xns).unwrap();
++            s.reboot(true).ok();
++            return Ok(Some(String::from("rebooting")));
++        }
 +        let fast = !args.trim().starts_with('s');
 +        // SLH-DSA needs a deep stack: run it on its own thread
 +        let h = std::thread::Builder::new().stack_size(512 * 1024).spawn(move || run(fast)).unwrap();

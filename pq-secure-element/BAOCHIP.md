@@ -182,3 +182,12 @@ What I learned:
 
 Still to ask him: is the boot1 signature bug fixed, how to lock a stock chip to our own firmware
 keys, and which next-generation chips he means.
+
+## Stopped here (2026-12-03)
+
+Austin stopped the work: a Baochip signer is the same security level as the wedgie, so not worth
+building now.
+
+- `baochip-pq.patch` also holds a `pq reboot` command (restart into the bootloader over USB, so no
+  replug per flash). It builds. It was never flashed or tested.
+- Board RR470D is a developer device running the earlier build (`pq f`, `pq s`, no reboot).
