@@ -1,0 +1,212 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index eec3589e2..3c14fc7db 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1965,6 +1965,7 @@ dependencies = [
+  "log",
+  "num-derive 0.4.2",
+  "num-traits",
++ "slh-dsa",
+  "usb-bao1x",
+  "utralib 0.1.27",
+  "xous 0.9.71 (registry+https://github.com/rust-lang/crates.io-index)",
+@@ -5225,6 +5226,19 @@ version = "0.2.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de"
+ 
++[[package]]
++name = "pqsign"
++version = "0.1.0"
++dependencies = [
++ "log",
++ "slh-dsa",
++ "utralib 0.1.27",
++ "xous 0.9.71 (registry+https://github.com/rust-lang/crates.io-index)",
++ "xous-api-log",
++ "xous-api-names",
++ "xous-ipc 0.10.12 (registry+https://github.com/rust-lang/crates.io-index)",
++]
++
+ [[package]]
+ name = "precomputed-hash"
+ version = "0.1.1"
+diff --git a/Cargo.toml b/Cargo.toml
+index c0af1deeb..87e793e8d 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -134,6 +134,7 @@ members = [
+   "bao1x-boot/sha2-bao1x",
+   "bao1x-boot/boot-updater",
+   "apps-dabao/helloworld",
++  "apps-dabao/pqsign",
+   "apps-dabao/dabao-console",
+   "services/swaptest1",
+   "services/swaptest2",
+diff --git a/apps-dabao/dabao-console/Cargo.toml b/apps-dabao/dabao-console/Cargo.toml
+index dc9e56a2d..42122c326 100644
+--- a/apps-dabao/dabao-console/Cargo.toml
++++ b/apps-dabao/dabao-console/Cargo.toml
+@@ -33,6 +33,7 @@ arbitrary-int = "1.2"
+ keystore = { path = "../../services/keystore", features = ["board-dabao"] }
+ base64 = { version = "0.22.1", default-features = false, features = ["alloc"] }
+ crc32fast = "1.5.0"
++slh-dsa = { path = "../../bao1x-boot/slh-dsa-bao1x", features = ["zeroize"] }
+ 
+ [features]
+ bao1x = ["utralib/bao1x", "usb-bao1x/bao1x", "aes/bao1x"]
+diff --git a/apps-dabao/dabao-console/src/cmds.rs b/apps-dabao/dabao-console/src/cmds.rs
+index 24de39b6b..adeb272c1 100644
+--- a/apps-dabao/dabao-console/src/cmds.rs
++++ b/apps-dabao/dabao-console/src/cmds.rs
+@@ -102,6 +102,8 @@ mod touch;
+ use touch::*;
+ mod bio;
+ use bio::*;
++mod pq;
++use pq::*;
+ 
+ pub struct CmdEnv {
+     common_env: CommonEnv,
+@@ -161,10 +163,12 @@ impl CmdEnv {
+         let mut ver_cmd = Ver {};
+         let mut console_cmd = Test {};
+         let mut i2cdetect_cmd = I2cDetect {};
++        let mut pq_cmd = Pq {};
+ 
+         let commands: &mut [&mut dyn ShellCmdApi] = &mut [
+             ///// 4. add your command to this array, so that it can be looked up and dispatched
+             &mut echo_cmd,
++            &mut pq_cmd,
+             &mut ver_cmd,
+             #[cfg(feature = "extra-cmds")]
+             &mut self.trng_cmd,
+diff --git a/apps-dabao/dabao-console/src/cmds/pq.rs b/apps-dabao/dabao-console/src/cmds/pq.rs
+new file mode 100644
+index 000000000..8fd181b79
+--- /dev/null
++++ b/apps-dabao/dabao-console/src/cmds/pq.rs
+@@ -0,0 +1,50 @@
++use String;
++
++use crate::{CommonEnv, ShellCmdApi};
++
++#[derive(Debug)]
++pub struct Pq {}
++
++fn run(fast: bool) -> String {
++    use core::fmt::Write;
++    use std::time::Instant;
++
++    use slh_dsa::signature::{Keypair, Signer, Verifier};
++    use slh_dsa::{Sha2_128f, Sha2_128s, SigningKey};
++    let mut ret = String::new();
++    // fixed test seeds: timing only, NOT a real key
++    let (a, b, c, msg) = ([1u8; 16], [2u8; 16], [3u8; 16], [0x42u8; 32]);
++    if fast {
++        let t = Instant::now();
++        let sk = SigningKey::<Sha2_128f>::slh_keygen_internal(&a, &b, &c);
++        write!(ret, "128f keygen {} ms; ", t.elapsed().as_millis()).ok();
++        let t = Instant::now();
++        let sig = sk.sign(&msg);
++        write!(ret, "sign {} ms ({} B); ", t.elapsed().as_millis(), sig.to_bytes().len()).ok();
++        let t = Instant::now();
++        let ok = sk.verifying_key().verify(&msg, &sig).is_ok();
++        write!(ret, "verify {} ms ok={}", t.elapsed().as_millis(), ok).ok();
++    } else {
++        let t = Instant::now();
++        let sk = SigningKey::<Sha2_128s>::slh_keygen_internal(&a, &b, &c);
++        write!(ret, "128s keygen {} ms; ", t.elapsed().as_millis()).ok();
++        let t = Instant::now();
++        let sig = sk.sign(&msg);
++        write!(ret, "sign {} ms ({} B); ", t.elapsed().as_millis(), sig.to_bytes().len()).ok();
++        let t = Instant::now();
++        let ok = sk.verifying_key().verify(&msg, &sig).is_ok();
++        write!(ret, "verify {} ms ok={}", t.elapsed().as_millis(), ok).ok();
++    }
++    ret
++}
++
++impl<'a> ShellCmdApi<'a> for Pq {
++    cmd_api!(pq);
++
++    fn process(&mut self, args: String, _env: &mut CommonEnv) -> Result<Option<String>, xous::Error> {
++        let fast = !args.trim().starts_with('s');
++        // SLH-DSA needs a deep stack: run it on its own thread
++        let h = std::thread::Builder::new().stack_size(512 * 1024).spawn(move || run(fast)).unwrap();
++        Ok(Some(h.join().unwrap_or_else(|_| String::from("pq thread panicked"))))
++    }
++}
+diff --git a/apps-dabao/pqsign/Cargo.toml b/apps-dabao/pqsign/Cargo.toml
+new file mode 100644
+index 000000000..80765d90b
+--- /dev/null
++++ b/apps-dabao/pqsign/Cargo.toml
+@@ -0,0 +1,18 @@
++[package]
++name = "pqsign"
++version = "0.1.0"
++edition = "2021"
++
++[dependencies]
++log = "0.4.14"
++xous = "0.9.71"
++xous-ipc = "0.10.12"
++log-server = { package = "xous-api-log", version = "0.1.71" }
++xous-names = { package = "xous-api-names", version = "0.9.73" }
++utralib = { version = "0.1.27", optional = true, default-features = false }
++slh-dsa = { path = "../../bao1x-boot/slh-dsa-bao1x", features = ["zeroize"] }
++
++[features]
++bao1x = ["utralib/bao1x"]
++board-dabao = []
++default = []
+diff --git a/apps-dabao/pqsign/src/main.rs b/apps-dabao/pqsign/src/main.rs
+new file mode 100644
+index 000000000..f526491a6
+--- /dev/null
++++ b/apps-dabao/pqsign/src/main.rs
+@@ -0,0 +1,44 @@
++use std::time::Instant;
++
++use slh_dsa::signature::{Keypair, Signer, Verifier};
++use slh_dsa::{Sha2_128f, Sha2_128s, SigningKey};
++
++fn main() -> ! {
++    log_server::init_wait().unwrap();
++    log::set_max_level(log::LevelFilter::Info);
++    // wait for a USB serial console to attach
++    std::thread::sleep(std::time::Duration::from_secs(6));
++    println!("pqsign: SLH-DSA on Baochip-1x, software SHA-256");
++
++    // fixed test seeds: timing only, NOT a real key
++    let sk_seed = [1u8; 16];
++    let sk_prf = [2u8; 16];
++    let pk_seed = [3u8; 16];
++    let msg = [0x42u8; 32];
++
++    let t = Instant::now();
++    let sk = SigningKey::<Sha2_128f>::slh_keygen_internal(&sk_seed, &sk_prf, &pk_seed);
++    println!("128f keygen: {} ms", t.elapsed().as_millis());
++    let t = Instant::now();
++    let sig = sk.sign(&msg);
++    println!("128f sign:   {} ms ({} bytes)", t.elapsed().as_millis(), sig.to_bytes().len());
++    let t = Instant::now();
++    let ok = sk.verifying_key().verify(&msg, &sig).is_ok();
++    println!("128f verify: {} ms ok={}", t.elapsed().as_millis(), ok);
++
++    let t = Instant::now();
++    let sk = SigningKey::<Sha2_128s>::slh_keygen_internal(&sk_seed, &sk_prf, &pk_seed);
++    println!("128s keygen: {} ms", t.elapsed().as_millis());
++    let t = Instant::now();
++    let sig = sk.sign(&msg);
++    println!("128s sign:   {} ms ({} bytes)", t.elapsed().as_millis(), sig.to_bytes().len());
++    let t = Instant::now();
++    let ok = sk.verifying_key().verify(&msg, &sig).is_ok();
++    println!("128s verify: {} ms ok={}", t.elapsed().as_millis(), ok);
++
++    println!("pqsign: done");
++    loop {
++        std::thread::sleep(std::time::Duration::from_secs(5));
++        println!("pqsign: done (see above)");
++    }
++}

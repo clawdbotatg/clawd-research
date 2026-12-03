@@ -144,3 +144,31 @@ What it means for a signer:
 3. Breadboard an SH1107 OLED and two buttons. Show the tx, sign on press, answer over USB.
 4. Work out the lock-down so only our firmware can touch the seed.
 5. Then draw the plug-on board.
+
+## First run on a real Dabao (2026-12-03)
+
+Board RR470D, stepping A0, boot1 v0.10.0-61. Flashed a developer-signed Xous build (v0.10.2-229).
+
+SLH-DSA with bunnie's own crate (`bao1x-boot/slh-dsa-bao1x`), software SHA-256, no self-checks:
+
+| | 128f (17,088 B) | 128s (7,856 B) |
+|---|---|---|
+| Make the key | 0.09 s | 5.9 s |
+| Sign | 2.2 s | 45 s |
+| Verify | 0.13 s | 0.04 s |
+
+About 4x faster than the wedgie's RP2040 (8.2 s and 170 s, same no-self-check basis).
+
+What I learned:
+
+- Toolchain: `cargo xtask install-toolkit`, then `cargo xtask dabao dabao-console`. The clone needs
+  git tags or image signing fails.
+- Flash: copy `loader.uf2`, `xous.uf2`, `apps.uf2` to the BAOCHIP drive, then `boot` on the serial
+  console. `baochip-flash.sh` does it. Each new flash needs a replug.
+- A standalone app (`cargo xtask dabao pqsign`) printed nothing over USB. Adding a command to
+  `dabao-console` works. `baochip-pq.patch` is the change.
+- Running Xous, the board shows up as a USB keyboard plus a serial port. macOS opens Keyboard
+  Setup Assistant on every boot. Remove the HID interface for a signer.
+- Bunnie's SLH-DSA signing uses software SHA-256. The hardware SHA core is only used to hash the
+  message in verify. Using it for signing is the next speedup.
+- Local checkout: `~/clawd/baochip/xous-core`.
