@@ -102,11 +102,31 @@ Repo: [baochip/dabao](https://github.com/baochip/dabao), board `dabao_v3c`. Pino
 - Bare-metal C SDKs: [ArmstrongSubero/dabao-sdk](https://github.com/ArmstrongSubero/dabao-sdk),
   [samblenny/baochip-sdk](https://github.com/samblenny/baochip-sdk).
 
-## Read this before trusting it with funds
+## The badge key extraction (read 2026-12-03)
 
-There is a public writeup titled "Extracting Keys from the DEF CON 34 Badge":
-https://0xebfe.com/writeups/dc34-badge/ . My fetch of it was blocked, so I don't know if it is a
-chip flaw, a badge firmware issue, or just the developer-key behavior above. Austin should read it.
+Writeup: https://0xebfe.com/writeups/dc34-badge/ (2026-08-11). Earlier:
+[Only 132 Bytes](https://www.anthonymattas.com/articles/only-132-bytes) by Anthony Mattas.
+
+- It is a **firmware bug in boot1**, not a chip flaw and not broken crypto.
+- Needs only the badge, a USB cable, and the buttons. No lab gear. First done within hours.
+- Two holes together: the first 132 bytes of each firmware image are not covered by the signature,
+  and that includes the first instruction the CPU runs. And the USB updater writes to any free
+  flash address. So you put your code in free space and change the first jump to point at it.
+- That code then read every secret in the chip's key store, without tripping the developer-mode
+  erase. The writer got their badge's master key and decrypted its storage.
+- Bunnie's own source comments say code running in the bootloader or kernel is game over for the
+  key store's access control.
+- The writeup does not say if it was fixed. boot1 can be updated; boot0 can't.
+- It did not get a firmware-signing key, and password-protected storage stayed locked.
+- One good sign: the key store mixes in "chaff keys" to make power measurements harder, so power
+  leaks were thought about for stored keys. Says nothing about the hash cores.
+
+What it means for a signer:
+
+- Check that boot1 is fixed before anything else. Ask bunnie or Bacca.
+- Don't rely on the chip's key store alone. Mix a PIN or passphrase into the seed, so stolen
+  hardware isn't enough.
+- Any bug in our own firmware has the same result: full key loss.
 
 ## Still not checked
 
