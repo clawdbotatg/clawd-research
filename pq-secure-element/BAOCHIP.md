@@ -1,0 +1,126 @@
+# Baochip-1x as a post-quantum signer with a screen
+
+2026-12-03. Austin has about 8 Baochips (from Nicolas Bacca). Goal: plug it into a computer, it
+shows the transaction, you press a button, it signs with a post-quantum key that never leaves.
+
+## Biggest finding: the screen-and-buttons device already exists
+
+Bunnie's code has a board called **baosec**: Baochip-1x in a USB token with a display, buttons,
+camera, extra memory, and a second random number source. The **DEF CON 34 badge** is that platform
+(27,000 made):
+
+- 128x128 black-and-white OLED, SH1107 controller on SPI
+- 3 face buttons + a side reset button
+- camera (GC2145) for reading QR codes
+- USB-C
+- already works as a FIDO2 / U2F security key
+
+So the display driver, button handling, and USB token code are already in Xous (`services/bao-video`,
+`apps-baosec`, build target `baosec-lite` for the badge). Not found: whether a bare baosec board is
+for sale.
+
+Sources: [xous-core Baochip guide](https://github.com/betrusted-io/xous-core/blob/dev/README-baochip.md),
+[CHEESO badge page](https://cheeso.io/defcon-34-badge),
+[community badge report](https://github.com/doublegate/DEFCON34-Baochip-1x-Report) (written from
+public sources, not tested on a badge).
+
+## The Dabao board (measured from the KiCad files)
+
+Repo: [baochip/dabao](https://github.com/baochip/dabao), board `dabao_v3c`. Pinout page:
+[baochip.github.io/dabao/pinout](https://baochip.github.io/dabao/pinout/).
+
+- 41 x 21 mm. USB-C. Two buttons: PROG (near USB) and RESET.
+- Two rows of 16 pins, 2.54 mm pitch, rows 17.78 mm apart.
+- **Same footprint as a Raspberry Pi Pico with the last 4 pins of each row cut off.** Pins are
+  numbered 1–16 and 25–40 like a Pico. Power and ground pins are in the Pico's places
+  (36 = 3V3, 38 = GND, 39 = VSYS, 40 = VBUS). Exception: pin 25 is GND here, a GPIO on a Pico.
+- A Pico hat plugs on physically. Signal pins do different jobs, so each hat needs checking.
+- 20 I/O pins. 3.3 V only, not 5 V tolerant. Pull-ups yes, pull-downs no, so buttons go to ground.
+- Every I/O pin is also a "BIO" pin (programmable I/O, like the Pico's PIO).
+
+| Pin | Name | Use |
+|---|---|---|
+| 1 | PC13 | QSPI1 CS1 (used at boot for the USB switch) |
+| 2 | PC12 | QSPI1 CS0 / SD CMD |
+| 4 | PC11 | QSPI1 CLK / SD CLK |
+| 5 | PC10 | QSPI1 D3 |
+| 6 | PC9 | QSPI1 D2 / ADC0 |
+| 7 | PC8 | QSPI1 D1 |
+| 9 | PC7 | QSPI1 D0 |
+| 10 | PC3 | SPI2 CS0 |
+| 11 | PC2 | SPI2 D1 |
+| 12 | PC1 | SPI2 D0 |
+| 14 | PC0 | SPI2 CLK |
+| 15 | PB14 | UART2 TX (boot console, 1,000,000 baud) |
+| 16 | PB13 | UART2 RX |
+| 26 | PB12 | I2C0 SDA |
+| 27 | PB11 | I2C0 SCL |
+| 29 | PB1 | PWM |
+| 30 | RUN | reset |
+| 31, 32 | PB2, PB3 | PWM |
+| 34, 35 | PB4, PB5 | plain I/O |
+| 3, 8, 13, 25, 28, 33, 38 | GND | |
+
+### A screen-and-buttons board for it
+
+- Screen: SH1107 128x128 OLED on SPI2 (pins 10, 12, 14, plus two spare pins for data/command and
+  reset). Same controller as the badge, so the Xous driver should carry over.
+- Buttons: two, on PB4 and PB5 (pins 34, 35), to ground with the chip's pull-ups.
+- Leave pins 15/16 free for the debug console.
+- Design and order the same way as the picowallet and tropic-hat boards.
+
+## Firmware
+
+- OS: Xous (Rust). `cargo xtask dabao <app>` builds it. Output is three `.uf2` files.
+- Flash: hold PROG while plugging in, it shows up as a USB drive, copy the files, press PROG.
+- Under Xous the USB port stays usable (serial console; the badge does FIDO over it).
+  In bare-metal mode USB goes quiet after boot.
+- Example app: [bunnie/dabao-console](https://github.com/bunnie/dabao-console).
+
+## Boot and keys: the part that needs the most care
+
+- Boot chain: boot0 (burned in, can't change) → boot1 → loader → Xous → apps.
+- Each stage is checked with Ed25519. **A post-quantum signature (SLH-DSA) is also there**, and a
+  one-way `require-pq` setting makes boot1 demand it. So the boot check can be post-quantum.
+- Each chip ships trusting four keys. One is a **developer key whose private half is public**.
+- Booting a developer-signed image erases the factory secrets and marks the chip as a developer
+  device. This can't be undone.
+- `lockdown` at boot1 revokes the developer key.
+- Burning our own boot0 keys needs about 50,000 chips. On stock chips Baochip's keys stay the root.
+- **Open question:** how to lock a stock chip so only our signed firmware runs and our seed can't be
+  read by other firmware. If the developer key stays live, anyone holding the device can flash code
+  that reads the seed. The guide describes third-party boot1 with our own key list and a
+  counter-signature; I have not worked through it.
+
+## Other people's work on it
+
+- [pqriscv](https://github.com/pqriscv/pqriscv): benchmarks ML-KEM, ML-DSA, FN-DSA on the Dabao in
+  software. Does not use the hardware hashes or the random number generator. No SLH-DSA.
+- [Galdralag-firmware](https://github.com/Supermagnum/Galdralag-firmware): turns a Dabao into an
+  OpenPGP USB token. Has XMSS and LMS hash signatures behind a flag. Includes KiCad files for a
+  USB-A dongle version of the Dabao. Experimental, mostly AI-written, not reviewed.
+- Bare-metal C SDKs: [ArmstrongSubero/dabao-sdk](https://github.com/ArmstrongSubero/dabao-sdk),
+  [samblenny/baochip-sdk](https://github.com/samblenny/baochip-sdk).
+
+## Read this before trusting it with funds
+
+There is a public writeup titled "Extracting Keys from the DEF CON 34 Badge":
+https://0xebfe.com/writeups/dc34-badge/ . My fetch of it was blocked, so I don't know if it is a
+chip flaw, a badge firmware issue, or just the developer-key behavior above. Austin should read it.
+
+## Still not checked
+
+- Whether the hardware SHA cores resist power-leak attacks.
+- Whether the SHA-3 core can do Ethereum's keccak256.
+- Badge pin assignments for the OLED and buttons (they're in `libs/bao1x-hal`).
+- Signing speed. SLH-DSA-SHA2 with hardware SHA-256 should be quick; not measured.
+- Whether Austin's 8 are Dabaos, badges, or bare chips.
+
+## Suggested first steps
+
+1. Flash `dabao-console` on one board to prove the toolchain.
+2. Port `slh.c` from wedgie-pq into a Xous app. Time one signature with software SHA-256, then with
+   the hardware core.
+3. Breadboard an SH1107 OLED and two buttons. Show the tx, sign on press, answer over USB.
+4. Work out the lock-down so only our firmware can touch the seed.
+5. Then draw the plug-on board.
