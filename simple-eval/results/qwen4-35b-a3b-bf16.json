@@ -1,0 +1,1010 @@
+{
+ "name": "qwen4-35b-a3b-bf16",
+ "target": "openai:http://localhost:8089/v1/chat/completions:qwen4",
+ "timestamp": "2026-12-05 09:51:53",
+ "overall": 96.7,
+ "ci95": [
+  91.7,
+  100.0
+ ],
+ "categories": {
+  "code": {
+   "passed": 10,
+   "total": 10,
+   "pct": 100.0
+  },
+  "context": {
+   "passed": 10,
+   "total": 10,
+   "pct": 100.0
+  },
+  "extract": {
+   "passed": 10,
+   "total": 10,
+   "pct": 100.0
+  },
+  "instructions": {
+   "passed": 10,
+   "total": 10,
+   "pct": 100.0
+  },
+  "precision": {
+   "passed": 8,
+   "total": 10,
+   "pct": 80.0
+  },
+  "reasoning": {
+   "passed": 10,
+   "total": 10,
+   "pct": 100.0
+  }
+ },
+ "elapsed_s": 330.9,
+ "tokens": {
+  "in": 13314,
+  "out": 16076
+ },
+ "runs": 1,
+ "tasks": [
+  {
+   "id": "code-01",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\nfrom itertools import groupby\n\n\ndef compress(s):\n    \"\"\"Return the run-length encoding of the string ``s``.\n\n    Consecutive identical characters are replaced by the character followed\n    by the number of times it occurs, e.g. 'aaabbc' -> 'a3b2c1'.\n    An empty string encodes to the empty string.\n    \"\"\"\n    if not s:\n        return ''\n    return ''.join(\n        '{}{}'.format(char, sum(1 for _ in group))\n        for char, group in groupby(s)\n    )\n```",
+   "latency_s": 7.4,
+   "usage": {
+    "completion_tokens": 354,
+    "prompt_tokens": 82,
+    "total_tokens": 436,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-02",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\ndef second_largest(nums):\n    \"\"\"Return the second-largest distinct value in `nums`.\n\n    Returns None if the input contains fewer than two distinct values\n    (including the case of an empty or single-element list).\n    \"\"\"\n    largest = None\n    second = None\n\n    for value in nums:\n        if largest is None or value > largest:\n            # New maximum; the old maximum becomes the runner-up.\n            largest, second = value, largest\n        elif value != largest and (second is None or value > second):\n            second = value\n\n    return second\n```",
+   "latency_s": 11.9,
+   "usage": {
+    "completion_tokens": 583,
+    "prompt_tokens": 75,
+    "total_tokens": 658,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-03",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\nfrom typing import List, Sequence\n\n\ndef merge_intervals(intervals: Sequence[Sequence[float]]) -> List[List[float]]:\n    \"\"\"\n    Merge overlapping and touching intervals.\n\n    Args:\n        intervals: A sequence of [start, end] pairs, in any order.\n\n    Returns:\n        A new sorted list of non-overlapping [start, end] pairs. Intervals that\n        merely touch (e.g. [1, 2] and [2, 3]) are merged into one.\n\n    Raises:\n        ValueError: If an interval is malformed or has end < start.\n    \"\"\"\n    if not intervals:\n        return []\n\n    ordered = sorted(intervals, key=lambda iv: (iv[0], iv[1]))\n\n    merged: List[List[float]] = []\n    for interval in ordered:\n        if len(interval) != 2:\n            raise ValueError(f\"Interval must have exactly 2 values: {interval!r}\")\n        start, end = interval\n        if end < start:\n            raise ValueError(f\"Interval end is before its start: {interval!r}\")\n\n        if merged and start <= merged[-1][1]:\n            # Overlapping or touching: extend the current interval if needed.\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n\n    return merged\n```",
+   "latency_s": 11.7,
+   "usage": {
+    "completion_tokens": 569,
+    "prompt_tokens": 101,
+    "total_tokens": 670,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-04",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\ndef roman(n):\n    \"\"\"Convert an integer from 1 to 3999 into a Roman numeral string.\"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"n must be an integer\")\n    if not 1 <= n <= 3999:\n        raise ValueError(\"n must be between 1 and 3999\")\n\n    _SYMBOLS = (\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n        (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\"),\n    )\n\n    parts = []\n    for value, symbol in _SYMBOLS:\n        count, n = divmod(n, value)\n        if count:\n            parts.append(symbol * count)\n    return \"\".join(parts)\n```",
+   "latency_s": 10.4,
+   "usage": {
+    "completion_tokens": 555,
+    "prompt_tokens": 68,
+    "total_tokens": 623,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-05",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\ndef balanced(s):\n    \"\"\"Return True if the brackets (), [], {} in s are balanced and properly\n    nested. All other characters are ignored.\"\"\"\n    pairs = {')': '(', ']': '[', '}': '{'}\n    openers = set(pairs.values())\n    stack = []\n\n    for ch in s:\n        if ch in openers:\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n\n    return not stack\n```",
+   "latency_s": 3.5,
+   "usage": {
+    "completion_tokens": 155,
+    "prompt_tokens": 72,
+    "total_tokens": 227,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-06",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\nfrom typing import List, Sequence\n\n\ndef moving_avg(nums: Sequence[float], k: int) -> List[float]:\n    \"\"\"Return the moving averages of ``nums`` over windows of size ``k``.\n\n    Each window consists of ``k`` consecutive elements, so the result has\n    ``len(nums) - k + 1`` entries (when ``k`` is valid). All values are\n    returned as floats.\n\n    If ``k`` is larger than the list (or non-positive), an empty list is\n    returned.\n\n    Runs in O(n) time using a sliding-window running sum.\n    \"\"\"\n    n = len(nums)\n    if k <= 0 or k > n:\n        return []\n\n    result: List[float] = []\n    window_sum = sum(nums[:k])\n    result.append(window_sum / k)\n\n    for i in range(k, n):\n        window_sum += nums[i] - nums[i - k]\n        result.append(window_sum / k)\n\n    return result\n```",
+   "latency_s": 13.0,
+   "usage": {
+    "completion_tokens": 611,
+    "prompt_tokens": 80,
+    "total_tokens": 691,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-07",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\nimport re\nfrom collections import Counter\n\n# Maximal runs of letters (Unicode-aware): word characters that are not\n# digits and not underscores.\n_WORD_RE = re.compile(r\"[^\\W\\d_]+\", re.UNICODE)\n\n\ndef top_word(text):\n    \"\"\"Return the most frequent word in ``text``.\n\n    Words are maximal runs of letters, matched case-insensitively and\n    returned in lowercase. Ties are broken alphabetically. Returns None\n    if the text contains no words.\n    \"\"\"\n    words = [match.lower() for match in _WORD_RE.findall(text)]\n    if not words:\n        return None\n    counts = Counter(words)\n    return min(counts, key=lambda word: (-counts[word], word))\n\n```",
+   "latency_s": 17.7,
+   "usage": {
+    "completion_tokens": 802,
+    "prompt_tokens": 86,
+    "total_tokens": 888,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-08",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\ndef flatten(nested):\n    \"\"\"\n    Flatten an arbitrarily nested list of lists into a single flat list,\n    preserving the original left-to-right order of the leaf elements.\n\n    Any element that is not a list is treated as a leaf and kept as-is.\n\n    Uses an explicit stack instead of recursion, so deeply nested input\n    will not hit Python's recursion limit.\n    \"\"\"\n    result = []\n    stack = list(reversed(nested))  # pop() yields elements in original order\n\n    while stack:\n        item = stack.pop()\n        if isinstance(item, list):\n            stack.extend(reversed(item))\n        else:\n            result.append(item)\n\n    return result\n```",
+   "latency_s": 16.3,
+   "usage": {
+    "completion_tokens": 769,
+    "prompt_tokens": 68,
+    "total_tokens": 837,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-09",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\ndef caesar(s, k):\n    \"\"\"Shift each letter in `s` by `k` positions, wrapping around the alphabet.\n\n    Case is preserved and non-letter characters are left unchanged.\n    `k` may be negative or larger than 26.\n    \"\"\"\n    k %= 26\n    result = []\n    for ch in s:\n        if 'a' <= ch <= 'z':\n            result.append(chr((ord(ch) - ord('a') + k) % 26 + ord('a')))\n        elif 'A' <= ch <= 'Z':\n            result.append(chr((ord(ch) - ord('A') + k) % 26 + ord('A')))\n        else:\n            result.append(ch)\n    return ''.join(result)\n```",
+   "latency_s": 4.5,
+   "usage": {
+    "completion_tokens": 227,
+    "prompt_tokens": 85,
+    "total_tokens": 312,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "code-10",
+   "category": "code",
+   "pass": true,
+   "detail": "",
+   "response": "```python\ndef _digit_sum(n: int) -> int:\n    \"\"\"Return the sum of the decimal digits of a non-negative integer n.\"\"\"\n    total = 0\n    while n:\n        n, digit = divmod(n, 10)\n        total += digit\n    return total\n\n\ndef digit_root(n: int) -> int:\n    \"\"\"\n    Repeatedly sum the digits of a non-negative integer until a single\n    digit remains, and return that digit.\n\n    >>> digit_root(9875)  # 9+8+7+5 = 29 -> 2+9 = 11 -> 1+1 = 2\n    2\n    \"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"n must be an integer\")\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n\n    while n >= 10:\n        n = _digit_sum(n)\n    return n\n```",
+   "latency_s": 9.5,
+   "usage": {
+    "completion_tokens": 479,
+    "prompt_tokens": 71,
+    "total_tokens": 550,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "context-01",
+   "category": "context",
+   "pass": true,
+   "detail": "answer 'Priya Natarajan, VP of Operations'",
+   "response": "The memo's \"From:\" line identifies the author as Priya Natarajan, VP of Operations, and the sign-off is \"\u2014 Priya.\"\n\nAnswer: Priya Natarajan, VP of Operations",
+   "latency_s": 2.4,
+   "usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 920,
+    "total_tokens": 979,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "context-02",
+   "category": "context",
+   "pass": true,
+   "detail": "answer 'Fresno (41,200 orders)'",
+   "response": "The memo gives Q1 order volumes for all three sites: Fresno 41,200, Tulsa 38,900, and Elkhart 12,750 (still ramping). Fresno is the highest, despite Tulsa having the quarter's only major operational incident and Fresno being the site where Larkspur rolled out on March 3.\n\nAnswer: Fresno (41,200 orders)",
+   "latency_s": 3.5,
+   "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 926,
+    "total_tokens": 1052,
+    "prompt_tokens_details": {
+     "cached_tokens": 404
+    }
+   }
+  },
+  {
+   "id": "context-03",
+   "category": "context",
+   "pass": true,
+   "detail": "got 92850.0",
+   "response": "**Calculation:**\n\n- Fresno: 41,200 orders\n- Tulsa: 38,900 orders\n- Elkhart: 12,750 orders\n\n41,200 + 38,900 = 80,100\n80,100 + 12,750 = 92,850\n\nThe three sites processed 92,850 orders combined in Q1 2026.\n\nAnswer: 92,850 orders",
+   "latency_s": 4.6,
+   "usage": {
+    "completion_tokens": 204,
+    "prompt_tokens": 929,
+    "total_tokens": 1133,
+    "prompt_tokens_details": {
+     "cached_tokens": 410
+    }
+   }
+  },
+  {
+   "id": "context-04",
+   "category": "context",
+   "pass": true,
+   "detail": "got 6.0",
+   "response": "The memo states that the February 9 conveyor drive fault at Tulsa halted picking for 6 hours.\n\nAnswer: 6 hours",
+   "latency_s": 1.5,
+   "usage": {
+    "completion_tokens": 46,
+    "prompt_tokens": 927,
+    "total_tokens": 973,
+    "prompt_tokens_details": {
+     "cached_tokens": 413
+    }
+   }
+  },
+  {
+   "id": "context-05",
+   "category": "context",
+   "pass": true,
+   "detail": "",
+   "response": "The memo states that the Larkspur warehouse management system \"completed its rollout at Fresno on March 3,\" with pick rates returning to baseline within four days. Tulsa's cutover is scheduled for July, and Elkhart's date is still undetermined.\n\nAnswer: Fresno, in March (March 3, 2026)",
+   "latency_s": 2.2,
+   "usage": {
+    "completion_tokens": 88,
+    "prompt_tokens": 929,
+    "total_tokens": 1017,
+    "prompt_tokens_details": {
+     "cached_tokens": 413
+    }
+   }
+  },
+  {
+   "id": "context-06",
+   "category": "context",
+   "pass": true,
+   "detail": "got 90000.0",
+   "response": "The memo states that the February 9 Tulsa conveyor drive fault \u2014 which halted picking for 6 hours \u2014 cost about $90,000 when combining overtime, expedited freight to protect SLAs, and the repair itself.\n\nAnswer: $90,000",
+   "latency_s": 2.0,
+   "usage": {
+    "completion_tokens": 71,
+    "prompt_tokens": 930,
+    "total_tokens": 1001,
+    "prompt_tokens_details": {
+     "cached_tokens": 413
+    }
+   }
+  },
+  {
+   "id": "context-07",
+   "category": "context",
+   "pass": true,
+   "detail": "got 5.0",
+   "response": "The memo's Safety section states that recordable incidents fell from 9 in Q4 to 5 in Q1 2026 \u2014 three of which were hand injuries during tote handling, with zero lost-time incidents for the second consecutive quarter.\n\nAnswer: 5",
+   "latency_s": 2.1,
+   "usage": {
+    "completion_tokens": 80,
+    "prompt_tokens": 931,
+    "total_tokens": 1011,
+    "prompt_tokens_details": {
+     "cached_tokens": 414
+    }
+   }
+  },
+  {
+   "id": "context-08",
+   "category": "context",
+   "pass": true,
+   "detail": "answer 'Ashgrid'",
+   "response": "The memo's supply chain section states that the battery-pack supplier switch from Voltcore to **Ashgrid** was completed in February, saving 8% per unit at equivalent cell specs, with Ashgrid's second-source agreement also providing an option on higher-density packs for next year's AGV refresh.\n\nAnswer: Ashgrid",
+   "latency_s": 2.3,
+   "usage": {
+    "completion_tokens": 90,
+    "prompt_tokens": 926,
+    "total_tokens": 1016,
+    "prompt_tokens_details": {
+     "cached_tokens": 415
+    }
+   }
+  },
+  {
+   "id": "context-09",
+   "category": "context",
+   "pass": true,
+   "detail": "got 'unknown'",
+   "response": "The memo provides details about the Elkhart site's opening date (January 2026), its order volume (12,750 orders in Q1), its ramp status, and its pending Larkspur rollout date \u2014 but it never mentions the facility's physical size or square footage anywhere.\n\nAnswer: unknown",
+   "latency_s": 2.7,
+   "usage": {
+    "completion_tokens": 94,
+    "prompt_tokens": 927,
+    "total_tokens": 1021,
+    "prompt_tokens_details": {
+     "cached_tokens": 415
+    }
+   }
+  },
+  {
+   "id": "context-10",
+   "category": "context",
+   "pass": true,
+   "detail": "got 26150.0",
+   "response": "Tulsa processed 38,900 orders and Elkhart processed 12,750, so the difference is 38,900 \u2212 12,750 = 26,150 orders.\n\nAnswer: 26,150 more orders",
+   "latency_s": 2.6,
+   "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 930,
+    "total_tokens": 1028,
+    "prompt_tokens_details": {
+     "cached_tokens": 415
+    }
+   }
+  },
+  {
+   "id": "extract-01",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n{\n  \"name\": \"Marisol Vega\",\n  \"date\": \"2026-03-07\",\n  \"amount_usd\": 2340.50\n}\n```",
+   "latency_s": 14.9,
+   "usage": {
+    "completion_tokens": 700,
+    "prompt_tokens": 112,
+    "total_tokens": 812,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-02",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n{\n  \"flight_number\": \"UA1187\",\n  \"depart\": \"DEN\",\n  \"arrive\": \"AUS\",\n  \"delayed\": true\n}\n```",
+   "latency_s": 2.4,
+   "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 106,
+    "total_tokens": 224,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-03",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n[\n  \"accounts@pay.example.com\",\n  \"jo.roth@example.org\",\n  \"old-press@example.org\",\n  \"press-team@example.org\"\n]\n```",
+   "latency_s": 3.6,
+   "usage": {
+    "completion_tokens": 176,
+    "prompt_tokens": 89,
+    "total_tokens": 265,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-04",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n{\n  \"date\": \"2026-06-04\",\n  \"time_24h\": \"09:15\",\n  \"timezone\": \"Central\",\n  \"room\": \"12B\"\n}\n```",
+   "latency_s": 5.1,
+   "usage": {
+    "completion_tokens": 275,
+    "prompt_tokens": 117,
+    "total_tokens": 392,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-05",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n[\n  {\"item\": \"reams of paper\", \"qty\": 3, \"unit_price\": 4.25},\n  {\"item\": \"stapler\", \"qty\": 1, \"unit_price\": 12.00},\n  {\"item\": \"pens\", \"qty\": 12, \"unit_price\": 0.85}\n]\n```",
+   "latency_s": 6.5,
+   "usage": {
+    "completion_tokens": 331,
+    "prompt_tokens": 120,
+    "total_tokens": 451,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-06",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n{\n  \"errors\": 2,\n  \"warnings\": 2,\n  \"first_error_time\": \"08:02:17\"\n}\n```",
+   "latency_s": 1.9,
+   "usage": {
+    "completion_tokens": 82,
+    "prompt_tokens": 158,
+    "total_tokens": 240,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-07",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n{\n  \"last_name\": \"Okafor\",\n  \"specialty\": \"ophthalmologist\",\n  \"city\": \"Toledo\",\n  \"state\": \"Ohio\",\n  \"phone\": \"(419) 555-0142\"\n}\n```",
+   "latency_s": 3.9,
+   "usage": {
+    "completion_tokens": 189,
+    "prompt_tokens": 122,
+    "total_tokens": 311,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-08",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n{\n  \"winner\": \"Wrens\",\n  \"loser\": \"Herons\",\n  \"winner_goals\": 4,\n  \"loser_goals\": 2,\n  \"overtime\": true,\n  \"top_scorer\": \"Ito\"\n}\n```",
+   "latency_s": 3.3,
+   "usage": {
+    "completion_tokens": 168,
+    "prompt_tokens": 120,
+    "total_tokens": 288,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-09",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n{\n  \"flour\": { \"qty\": 2, \"unit\": \"cups\" },\n  \"salt\": { \"qty\": 1, \"unit\": \"tsp\" },\n  \"eggs\": { \"qty\": 3, \"unit\": \"count\" },\n  \"milk\": { \"qty\": 250, \"unit\": \"ml\" }\n}\n```",
+   "latency_s": 2.6,
+   "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 102,
+    "total_tokens": 227,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "extract-10",
+   "category": "extract",
+   "pass": true,
+   "detail": "",
+   "response": "```json\n{\n  \"latest\": \"2.3.1\",\n  \"broken\": \"2.3.0\",\n  \"minimum_upgrade\": \"2.0.4\"\n}\n```",
+   "latency_s": 2.9,
+   "usage": {
+    "completion_tokens": 157,
+    "prompt_tokens": 102,
+    "total_tokens": 259,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-01",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "For centuries, lighthouses have stood on rocky coasts, casting a rotating beam across dark water to warn sailors of hidden reefs. The beam of a first-order Fresnel lens can be seen from more than twenty miles away on a clear night. Though most towers are now automated, the keepers' legacy lives on in every steady beam that sweeps the horizon.",
+   "latency_s": 4.5,
+   "usage": {
+    "completion_tokens": 209,
+    "prompt_tokens": 49,
+    "total_tokens": 258,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-02",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "antelope\nbear\ncamel\ndolphin\neagle",
+   "latency_s": 1.7,
+   "usage": {
+    "completion_tokens": 75,
+    "prompt_tokens": 53,
+    "total_tokens": 128,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-03",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "Rain falls softly on the waiting rooftops, washing dust from tired streets.",
+   "latency_s": 2.2,
+   "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 41,
+    "total_tokens": 153,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-04",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "{\n  \"city\": \"Denver, Colorado\",\n  \"population\": 715522,\n  \"landlocked\": true\n}",
+   "latency_s": 4.6,
+   "usage": {
+    "completion_tokens": 227,
+    "prompt_tokens": 60,
+    "total_tokens": 287,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-05",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "Dark racks hum all night\nFans push cool air across disks\nBits flow, logs grow tall",
+   "latency_s": 7.0,
+   "usage": {
+    "completion_tokens": 356,
+    "prompt_tokens": 59,
+    "total_tokens": 415,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-06",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "BEES COLLECT NECTAR AND POLLEN.",
+   "latency_s": 2.4,
+   "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 57,
+    "total_tokens": 183,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-07",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "Historically, coffee began in the highlands of Ethiopia, where legend credits a goat herder named Kaldi with noticing his flock's unusual energy after eating certain berries. From there it crossed the Red Sea to Yemen, where Sufi monks brewed it to stay awake through long nights of devotion, and the drink slowly spread through Mecca, Cairo, and Istanbul. By the seventeenth century, coffeehouses had appeared in London, Vienna, and Paris, becoming so charged with conversation and dissent that critics called them \"penny universities\" and sites of sedition.\n\nToday, coffee is one of the most traded commodities on earth, sustaining roughly 125 million farmers and a global industry worth hundreds of billions of dollars. A single cup may pass through the hands of growers, pickers, exporters, roasters, and baristas before it reaches your kitchen, and specialty shops now obsess over soil altitude, and roast profiles the way wine connoisseurs discuss vintages. Yet for most people the ritual remains stubbornly simple: ground beans, hot water, and a few quiet minutes that belong to no one else.",
+   "latency_s": 6.2,
+   "usage": {
+    "completion_tokens": 267,
+    "prompt_tokens": 75,
+    "total_tokens": 342,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-08",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "the quick brown fox jumps high\nhigh jumps fox brown quick the",
+   "latency_s": 1.5,
+   "usage": {
+    "completion_tokens": 71,
+    "prompt_tokens": 58,
+    "total_tokens": 129,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-09",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche",
+   "latency_s": 1.3,
+   "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 50,
+    "total_tokens": 104,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "instructions-10",
+   "category": "instructions",
+   "pass": true,
+   "detail": "",
+   "response": "Silver light spills across the sleeping field,\nTonight the whole dark sky begins to breathe.\nAnd every quiet heart lifts up its name,\nReaching, unafraid, toward the burning stars.",
+   "latency_s": 4.6,
+   "usage": {
+    "completion_tokens": 230,
+    "prompt_tokens": 64,
+    "total_tokens": 294,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-01",
+   "category": "precision",
+   "pass": true,
+   "detail": "",
+   "response": "apple, banana, mango, quartz, Zebra",
+   "latency_s": 1.2,
+   "usage": {
+    "completion_tokens": 53,
+    "prompt_tokens": 64,
+    "total_tokens": 117,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-02",
+   "category": "precision",
+   "pass": true,
+   "detail": "",
+   "response": "4, 9, 1, 7, 3",
+   "latency_s": 1.2,
+   "usage": {
+    "completion_tokens": 62,
+    "prompt_tokens": 80,
+    "total_tokens": 142,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-03",
+   "category": "precision",
+   "pass": true,
+   "detail": "got 'stressed'",
+   "response": "stressed",
+   "latency_s": 1.0,
+   "usage": {
+    "completion_tokens": 42,
+    "prompt_tokens": 35,
+    "total_tokens": 77,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-04",
+   "category": "precision",
+   "pass": true,
+   "detail": "got 12.0",
+   "response": "Let me count the 's' occurrences word by word:\n\n- **Susan** \u2192 S, s = 2\n- **asked** \u2192 s = 1 (running total: 3)\n- **seven** \u2192 s = 1 (total: 4)\n- **sisters** \u2192 s, s, s = 3 (total: 7)\n- **six** \u2192 s = 1 (total: 8)\n- **systematic** \u2192 s, s = 2 (total: 10)\n- **questions** \u2192 s, s = 2 (total: 12)\n\nAnswer: 12",
+   "latency_s": 8.0,
+   "usage": {
+    "completion_tokens": 441,
+    "prompt_tokens": 66,
+    "total_tokens": 507,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-05",
+   "category": "precision",
+   "pass": true,
+   "detail": "got '18:15'",
+   "response": "18:15",
+   "latency_s": 0.9,
+   "usage": {
+    "completion_tokens": 36,
+    "prompt_tokens": 57,
+    "total_tokens": 93,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-06",
+   "category": "precision",
+   "pass": true,
+   "detail": "got 'owls fly warm nights'",
+   "response": "owls fly warm nights",
+   "latency_s": 1.3,
+   "usage": {
+    "completion_tokens": 66,
+    "prompt_tokens": 70,
+    "total_tokens": 136,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-07",
+   "category": "precision",
+   "pass": false,
+   "detail": "failed: 'blanKBIRD'",
+   "response": "blanKBIRD",
+   "latency_s": 9.0,
+   "usage": {
+    "completion_tokens": 439,
+    "prompt_tokens": 67,
+    "total_tokens": 506,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-08",
+   "category": "precision",
+   "pass": true,
+   "detail": "got 40.0",
+   "response": "**Computing the digit sum of 78493216:**\n\nDigits: 7, 8, 4, 9, 3, 2, 1, 6\n\n- 7 + 8 = 15\n- 15 + 4 = 19\n- 19 + 9 = 28\n- 28 + 3 = 31\n- 31 + 2 = 33\n- 33 + 1 = 34\n- 34 + 6 = 40\n\nAnswer: 40",
+   "latency_s": 3.7,
+   "usage": {
+    "completion_tokens": 198,
+    "prompt_tokens": 55,
+    "total_tokens": 253,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-09",
+   "category": "precision",
+   "pass": false,
+   "detail": "got '- dec 31 \u2192 jan 4, 2027 = 4 days'",
+   "response": "**2027-01-04**\n\nWorking:\n- Nov 20 \u2192 Nov 30 = 10 days (35 remaining)\n- Nov 30 \u2192 Dec 31 = 31 days (4 remaining)\n- Dec 31 \u2192 Jan 4, 2027 = 4 days",
+   "latency_s": 3.7,
+   "usage": {
+    "completion_tokens": 199,
+    "prompt_tokens": 54,
+    "total_tokens": 253,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "precision-10",
+   "category": "precision",
+   "pass": true,
+   "detail": "got 36.0",
+   "response": "## Step 1: Sum the digits\n\nThe string is `A7k9Q2m`.\n\nDigits present: **7, 9, 2**\n\nSum = 7 + 9 + 2 = **18**\n\n## Step 2: Count the uppercase letters\n\nGoing through each character:\n- `A` \u2192 uppercase \u2713\n- `7` \u2192 digit\n- `k` \u2192 lowercase\n- `9` \u2192 digit\n- `Q` \u2192 uppercase \u2713\n- `2` \u2192 digit\n- `m` \u2192 lowercase\n\nUppercase count = **2**\n\n## Step 3: Multiply\n\n18 \u00d7 2 = **36**\n\nAnswer: 36",
+   "latency_s": 4.0,
+   "usage": {
+    "completion_tokens": 213,
+    "prompt_tokens": 70,
+    "total_tokens": 283,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-01",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 9.0",
+   "response": "## Setting Up\n\nDana pays with $5.00 = **500 cents**, and each snack costs **65 cents**.\n\n## Finding the Number of Snacks\n\n$$500 \\div 65 = 7 \\text{ remainder } 45$$\n\nCheck: $7 \\times 65 = 455$ cents, and $455 + 45 = 500$ \u2713\n\nSo she buys **7 snacks** and gets **45 cents** in change.\n\n## Converting Change to Nickels\n\n$$45 \\div 5 = 9$$\n\nSince 45 is divisible by 5, the change can indeed be given entirely in nickels.\n\n**Answer: 9**",
+   "latency_s": 4.5,
+   "usage": {
+    "completion_tokens": 241,
+    "prompt_tokens": 81,
+    "total_tokens": 322,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-02",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 23.0",
+   "response": "## Setting Up\n\n- **First crossing:** 6:00 AM\n- **Interval:** every 40 minutes\n- **Latest allowed departure:** 9:00 PM (21:00)\n\n## Time Available\n\nFrom 6:00 AM to 9:00 PM:\n\n$$15 \\text{ hours} = 900 \\text{ minutes}$$\n\n## Counting the Crossings\n\nCrossings occur at 6:00 AM + 40k minutes, for $k = 0, 1, 2, \\dots$\n\n$$\\frac{900}{40} = 22.5$$\n\nSo the largest whole number of intervals that fits is $k = 22$:\n\n$$22 \\times 40 = 880 \\text{ minutes} = 14\\text{ h }40\\text{ min} \\Rightarrow 8:40 \\text{ PM} \\ \\checkmark$$\n\nThe next one would be $k = 23$: 9:20 PM \u2717 (after 9:00 PM)\n\n## Total\n\n$$k = 0, 1, 2, \\dots, 22 \\quad \\Rightarrow \\quad 23 \\text{ crossings}$$\n\n(Check: the 23rd crossing is at 8:40 PM, and the 24th would be at 9:20 PM \u2014 too late.)\n\nAnswer: 23",
+   "latency_s": 9.4,
+   "usage": {
+    "completion_tokens": 485,
+    "prompt_tokens": 88,
+    "total_tokens": 573,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-03",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 5.0",
+   "response": "## Working through it\n\n**Step 1 \u2014 Find the space left in the existing stacks.**\n\nEach stack holds at most 7 crates.\n\n| Stack | Current | Room left |\n|-------|---------|-----------|\n| 1 | 5 | 2 |\n| 2 | 2 | 5 |\n| 3 | 7 | 0 |\n\nTotal room available = 2 + 5 + 0 = **7 crates**\n\n**Step 2 \u2014 Top off the existing stacks.**\n\n18 crates arrive \u2212 7 used to fill the gaps = **11 crates left over**\n\nNow the stacks read: 7, 7, 7 (all full).\n\n**Step 3 \u2014 Start new stacks with the remaining 11 crates.**\n\n- New stack 1: 7 crates (full)\n- New stack 2: 4 crates (remainder)\n\nThat's **2 new stacks**.\n\n**Step 4 \u2014 Total.**\n\n3 existing + 2 new = **5 stacks**\n\nAnswer: 5",
+   "latency_s": 7.2,
+   "usage": {
+    "completion_tokens": 381,
+    "prompt_tokens": 99,
+    "total_tokens": 480,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-04",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 1125.0",
+   "response": "## Setting up\n\n**Flour per muffin:**\n$$\\frac{320 \\text{ g}}{12 \\text{ muffins}} = \\frac{80}{3} \\text{ g per muffin}$$\n\n**Flour needed for 42 muffins:**\n$$42 \\times \\frac{80}{3} = 14 \\times 80 = 1120 \\text{ g}$$\n\n## Rounding to the scale's increments\n\nThe scale measures in whole 25 g increments, so I need the smallest multiple of 25 that is at least 1120:\n\n$$\\frac{1120}{25} = 44.8 \\quad \\Rightarrow \\quad 45 \\text{ increments}$$\n\n$$45 \\times 25 = 1125 \\text{ g}$$\n\n(Since 1120 isn't itself a multiple of 25, she must round up to 1125 g.)\n\nAnswer: 1125",
+   "latency_s": 9.2,
+   "usage": {
+    "completion_tokens": 467,
+    "prompt_tokens": 98,
+    "total_tokens": 565,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-05",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 105.0",
+   "response": "## Setting Up\n\nLet $n$ be the number of members in the original club. Since every pair plays exactly one game:\n\n$$\\frac{n(n-1)}{2} = 66$$\n\n$$n(n-1) = 132$$\n\nSince $12 \\times 11 = 132$, we get $n = 12$ members.\n\n## After 3 New Members Join\n\nNew total: $12 + 3 = 15$ members.\n\nThe full round-robin is replayed from scratch:\n\n$$\\frac{15 \\times 14}{2} = \\frac{210}{2} = 105$$\n\nAnswer: 105",
+   "latency_s": 4.2,
+   "usage": {
+    "completion_tokens": 213,
+    "prompt_tokens": 94,
+    "total_tokens": 307,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-06",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 100.0",
+   "response": "## Setting Up\n\n**Phase 1 \u2014 both running (0 to 60 minutes):**\n\nNet rate = 4 \u2212 1.5 = 2.5 liters per minute\n\nWater after 60 minutes = 2.5 \u00d7 60 = **150 liters**\n\n(Check: 150 < 240, so the tank never overflows \u2014 good.)\n\n**Phase 2 \u2014 drain only:**\n\nThe drain removes 1.5 liters per minute, so emptying 150 liters takes:\n\n$$\\frac{150}{1.5} = 100 \\text{ minutes}$$\n\nAnswer: 100",
+   "latency_s": 4.7,
+   "usage": {
+    "completion_tokens": 236,
+    "prompt_tokens": 110,
+    "total_tokens": 346,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-07",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 12.0",
+   "response": "## Setting Up\n\nThe pages read each day form an arithmetic sequence:\n- Day 1: 15 pages\n- Day 2: 20 pages\n- Day 3: 25 pages\n- ...\n- Day $n$: $15 + 5(n-1) = 5n + 10$ pages\n\n## Total Pages Read After $n$ Days\n\n$$S_n = \\frac{n}{2}\\big(15 + (5n+10)\\big) = \\frac{n(5n+25)}{2}$$\n\n## Solving\n\nWe need the smallest $n$ with $S_n \\ge 480$:\n\n$$\\frac{n(5n+25)}{2} \\ge 480 \\implies 5n^2 + 25n - 960 \\ge 0 \\implies n^2 + 5n - 192 \\ge 0$$\n\n$$n \\ge \\frac{-5 + \\sqrt{25 + 768}}{2} = \\frac{-5 + \\sqrt{793}}{2} \\approx 11.6$$\n\n## Checking\n\n- After 11 days: $S_{11} = \\frac{11(55+25)}{2} = \\frac{11 \\cdot 80}{2} = 440$ pages \u2014 not enough.\n- After 12 days: $S_{12} = \\frac{12(60+25)}{2} = \\frac{12 \\cdot 85}{2} = 510$ pages \u2014 enough.\n\nOn day 12 she reads $5(12)+10 = 70$ pages, and $440 + 70 = 510 \\ge 480$, so she completes the book during day 12.\n\nAnswer: 12",
+   "latency_s": 12.0,
+   "usage": {
+    "completion_tokens": 665,
+    "prompt_tokens": 83,
+    "total_tokens": 748,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-08",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 15.0",
+   "response": "## Setting Up\n\n**Total parking time:** 8:45 AM \u2192 5:10 PM = 8 hours 25 minutes\n\n## Computing the Charge\n\n**First hour:** $3 (covers 8:45 AM \u2013 9:45 AM)\n\n**Remaining time:** 8 h 25 min \u2212 1 h = 7 h 25 min\n\nSince each additional hour *or part thereof* is charged, the 7 h 25 min counts as **8** additional hours:\n\n$$8 \\times \\$2 = \\$16$$\n\n**Uncapped total:** $3 + $16 = $19\n\n## Applying the Daily Cap\n\nThe daily maximum is $15, and $19 > $15, so Marco pays the cap.\n\nAnswer: 15",
+   "latency_s": 7.7,
+   "usage": {
+    "completion_tokens": 360,
+    "prompt_tokens": 95,
+    "total_tokens": 455,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-09",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 48.0",
+   "response": "## Setting Up\n\n**Jae's share:** 40% of $130 = 0.40 \u00d7 130 = **$52**\n\n**Remaining for Kim and Lee:** 130 \u2212 52 = **$78**\n\n## Solving\n\nLet Lee's amount be $L$. Then Kim pays $L + 18$:\n\n$$L + (L + 18) = 78$$\n$$2L = 60$$\n$$L = 30$$\n\nSo Lee pays $30, and Kim pays $30 + 18 = $48.\n\n**Check:** 52 + 30 + 48 = 130 \u2713\n\nAnswer: 48",
+   "latency_s": 4.5,
+   "usage": {
+    "completion_tokens": 228,
+    "prompt_tokens": 77,
+    "total_tokens": 305,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  },
+  {
+   "id": "reasoning-10",
+   "category": "reasoning",
+   "pass": true,
+   "detail": "got 16.0",
+   "response": "## Setting Up\n\nThe display shows four digits with a colon in the middle:\n\n$$H_1\\,H_2 : M_1\\,M_2$$\n\nReversing the whole string gives $M_2\\,M_1 : H_2\\,H_1$. For a palindrome we need:\n\n$$H_1 = M_2 \\quad\\text{and}\\quad H_2 = M_1$$\n\nSo the minutes must be exactly the **reverse of the hour's digits**.\n\n## Checking Each Hour\n\nThe minute $M_1M_2 = H_2H_1$ is valid only if its tens digit $H_2 \\le 5$.\n\n**Hours 00\u201309** ($H_1 = 0$): need $H_2 \\le 5$\n- 00:00, 01:10, 02:20, 03:30, 04:40, 05:50 \u2192 **6 times**\n- (06:60, 07:70, etc. are invalid)\n\n**Hours 10\u201319** ($H_1 = 1$): need $H_2 \\le 5$\n- 10:01, 11:11, 12:21, 13:31, 14:41, 15:51 \u2192 **6 times**\n\n**Hours 20\u201323** ($H_1 = 2$): $H_2 \\in \\{0,1,2,3\\}$, all fine\n- 20:02, 21:12, 22:22, 23:32 \u2192 **4 times**\n\n## Total\n\n$$6 + 6 + 4 = 16$$\n\nAnswer: 16",
+   "latency_s": 18.0,
+   "usage": {
+    "completion_tokens": 943,
+    "prompt_tokens": 94,
+    "total_tokens": 1037,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   }
+  }
+ ]
+}
