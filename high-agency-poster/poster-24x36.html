@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Be the Player — a high agency poster for kids</title>
+<style>
+@font-face { font-family: "Bowlby One"; src: url(fonts/BowlbyOne.woff2) format("woff2"); }
+@font-face { font-family: "Archivo"; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Caveat Brush"; src: url(fonts/CaveatBrush.woff2) format("woff2"); }
+@font-face { font-family: "Fredoka"; src: url(fonts/Fredoka-700.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Silkscreen"; src: url(fonts/Silkscreen-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Silkscreen"; src: url(fonts/Silkscreen-700.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Space Mono"; src: url(fonts/SpaceMono-700.woff2) format("woff2"); font-weight: 700; }
+
+@page { size: 24in 36in; margin: 0; }
+:root {
+  --space: #0C1230;
+  --paper: #F7EEDB;
+  --ink: #0C1230;
+  --red: #FF5436;
+  --yellow: #FFC42E;
+  --teal: #2BD4C4;
+  --purple: #6A4BF0;
+  --dim: #7F8CC4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { width: 2304px; height: 3456px; overflow: hidden; } body { width: 1728px; height: 2592px; zoom: 1.33333; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: "Archivo", sans-serif; font-weight: 500;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  position: relative; overflow: hidden;
+}
+.display { font-family: "Bowlby One", sans-serif; font-weight: 400; }
+.cond { font-family: "Archivo", sans-serif; font-stretch: 68%; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; }
+.hand { font-family: "Caveat Brush", cursive; font-weight: 400; }
+.px { font-family: "Silkscreen", monospace; font-weight: 700; text-transform: uppercase; }
+.mono { font-family: "Space Mono", monospace; font-weight: 700; }
+section { position: absolute; left: 0; width: 1728px; }
+
+/* ───────── SPACE (hero + rocket) ───────── */
+#space { top: 0; height: 1092px; background: #0C1230; color: var(--paper); z-index: 4; }
+#space .bg { position: absolute; left: 84px; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; clip-path: inset(0 84px 0 0); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 220px); mask-image: linear-gradient(to right, transparent 0, #000 220px); }
+#space .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,14,40,.62) 0%, rgba(10,14,40,.34) 52%, rgba(10,14,40,0) 72%); }
+.badge { position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: var(--paper); border: 7px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 32px; box-shadow: 0 0 0 3px rgba(247,238,219,.55); }
+.star { position: absolute; border-radius: 50%; background: #fff; }
+h1 { position: absolute; left: 90px; top: 104px; line-height: .92; }
+h1 .a { font-size: 118px; display: block; }
+h1 .b { font-size: 212px; display: block; color: var(--yellow); margin-top: -6px; }
+h1 .c { font-size: 76px; display: block; color: var(--dim); margin-top: 10px; }
+h1 .c s { text-decoration-thickness: 10px; text-decoration-color: var(--red); }
+.sub { position: absolute; left: 96px; top: 494px; font-size: 30px; font-weight: 600; white-space: nowrap; }
+.sub em { font-style: normal; color: var(--yellow); }
+
+#mars { position: absolute; left: 96px; top: 570px; width: 1080px; height: 118px; border: 4px solid var(--red); border-radius: 16px; background: rgba(12,18,48,.78); padding: 8px 22px 0 24px; }
+#mars img { position: absolute; left: 884px; top: -40px; width: 180px; filter: drop-shadow(5px 6px 0 rgba(12,18,48,.5)); }
+#mars .lab { font-size: 19px; color: var(--red); letter-spacing: .03em; }
+#mars .q { font-size: 31px; font-weight: 800; line-height: 1.18; margin-top: 4px; white-space: nowrap; }
+#mars .q em { font-style: normal; color: var(--yellow); }
+
+#planet { position: absolute; left: 1196px; top: 66px; width: 250px; }
+#moon { position: absolute; left: 1596px; top: 250px; width: 70px; }
+#rocket { position: absolute; left: 1232px; top: 244px; width: 400px; transform: rotate(9deg); }
+
+#build { position: absolute; left: 96px; top: 697px; width: 1100px; }
+h2 { font-size: 70px; line-height: .95; }
+.lede { font-size: 27px; font-weight: 500; margin-top: 8px; }
+#build .head { display: flex; align-items: baseline; gap: 20px; }
+#build h2 { font-size: 64px; white-space: nowrap; }
+#build .lede { margin: 0; font-size: 25px; white-space: nowrap; }
+.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; }
+.part { border-top: 10px solid; padding-top: 12px; }
+.part .tag { display: flex; align-items: center; gap: 12px; font-size: 21px; letter-spacing: .04em; }
+.part .n { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; align-items: center; justify-content: center; font-size: 24px; color: var(--ink); font-family: "Archivo"; font-weight: 900; }
+.part h3 { font-size: 39px; line-height: .95; margin-top: 9px; white-space: nowrap; }
+.part p { font-size: 22.5px; line-height: 1.25; margin-top: 7px; color: #E6E3F2; }
+.tanks { display: flex; gap: 18px; margin-top: 16px; }
+.tank { height: 82px; border: 4px solid; border-radius: 12px; display: flex; position: relative; background: rgba(12,18,48,.6); }
+.tank .tag { color: var(--ink); display: flex; align-items: center; padding: 0 14px 3px; font-size: 20px; text-align: center; line-height: 1.05; }
+.tank img { position: absolute; left: -26px; top: -14px; width: 108px; filter: drop-shadow(5px 6px 0 rgba(12,18,48,.5)); }
+.tank .txt { padding: 7px 18px 0 98px; white-space: nowrap; }
+.tank b { display: block; font-size: 32px; line-height: 1; }
+.tank span { display: block; font-size: 21px; margin-top: 4px; }
+
+/* ───────── CHEAT CODES ───────── */
+#codes { top: 1092px; height: 306px; background: linear-gradient(rgba(255,196,46,.45), rgba(255,196,46,.45)), url(art/tex-yellow.jpg) center/cover; }
+#codes .title { position: absolute; left: 96px; top: 22px; font-size: 46px; }
+#codes .title span { font-size: 24px; margin-left: 16px; letter-spacing: .04em; vertical-align: 6px; }
+#codes .grid { position: absolute; left: 96px; right: 96px; top: 82px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+#codes .num { display: inline-block; background: var(--ink); color: var(--yellow); font-size: 22px; padding: 3px 10px 5px; }
+#codes h3 { font-size: 29px; line-height: .98; margin-top: 9px; }
+#codes p { font-size: 20.5px; line-height: 1.24; margin-top: 7px; font-weight: 500; }
+
+/* ───────── DEBUG ───────── */
+#debug { top: 1398px; height: 472px; background: linear-gradient(rgba(247,238,219,.35), rgba(247,238,219,.35)), url(art/tex-cream.jpg) center/cover; }
+#debug .head { position: absolute; left: 96px; top: 22px; right: 96px; display: flex; align-items: baseline; gap: 24px; }
+#debug .head .lede { margin: 0; font-size: 28px; }
+.term { position: absolute; left: 96px; right: 96px; top: 96px; background: var(--space); border-radius: 18px; color: var(--paper); overflow: hidden; box-shadow: 8px 8px 0 var(--purple); }
+.term .bar { height: 40px; background: #232C63; display: flex; align-items: center; padding: 0 20px; gap: 10px; font-size: 19px; color: #AEB7E6; }
+.term .bar i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+.term .bar span { margin-left: 14px; }
+.row { display: grid; grid-template-columns: 58px 300px 372px 56px 1fr; align-items: center; padding: 0 26px; height: 62px; border-top: 2px solid #232C63; }
+.row .ln { font-size: 22px; color: #5562A3; }
+.row .bug { font-size: 35px; line-height: 1; color: var(--yellow); }
+.row .says { font-size: 31px; color: var(--teal); line-height: 1; }
+.row .arrow { font-size: 26px; color: var(--red); }
+.row .q { font-size: 29px; font-weight: 800; line-height: 1.08; }
+.row .q small { display: block; font-size: 20.5px; font-weight: 500; margin-top: 2px; color: #C9CCE6; }
+
+/* ───────── MEME CARDS ───────── */
+#memes { top: 1870px; height: 330px; z-index: 3; background: linear-gradient(rgba(106,75,240,.3), rgba(106,75,240,.3)), url(art/tex-purple.jpg) center/cover; }
+#memes .grid { position: absolute; left: 96px; right: 100px; top: 8px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; }
+.meme { height: 312px; position: relative; }
+.meme img { position: absolute; left: 50%; top: -14px; height: 294px; transform: translateX(-50%); filter: drop-shadow(5px 6px 0 rgba(12,18,48,.5)); }
+.meme p { white-space: nowrap; position: absolute; left: -16px; right: -16px; text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 23px; line-height: 1.06; letter-spacing: .025em; color: #fff; -webkit-text-stroke: 4.5px #14110F; paint-order: stroke fill; }
+.meme p.t { top: 0; } .meme p.b { bottom: 0; }
+
+/* ───────── FOOTER ───────── */
+#foot { top: 2200px; height: 104px; background: linear-gradient(rgba(226,58,34,.78), rgba(226,58,34,.78)), url(art/tex-red.jpg) center/cover; color: var(--paper); }
+#foot .big i { font-style: normal; color: var(--yellow); }
+#foot .big { position: absolute; left: 96px; top: 29px; font-size: 45px; line-height: 1; white-space: nowrap; }
+#foot .btn { position: absolute; left: 912px; top: 23px; background: var(--yellow); color: var(--ink); font-size: 26px; padding: 11px 16px 15px; box-shadow: 6px 6px 0 var(--ink); white-space: nowrap; }
+#foot .credit { position: absolute; right: 96px; top: 13px; text-align: right; font-size: 17.5px; line-height: 1.3; font-weight: 500; }
+#foot .credit .love { font-size: 33px; line-height: 1; color: var(--yellow); display: block; margin-top: 3px; }
+#foot .credit b { font-weight: 800; }
+
+.sticker { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); z-index: 5; }
+.sticker div { line-height: .98; }
+
+/* 24x36 overrides */
+#space { height: 1180px; }
+h1 { top: 122px; }
+.sub { top: 520px; }
+.sub + .sub { top: 558px !important; }
+#mars { top: 612px; }
+#build { top: 752px; }
+.tanks { margin-top: 34px; }
+#codes { top: 1180px; height: 340px; }
+#codes .title { top: 26px; } #codes .grid { top: 92px; }
+#codes h3 { font-size: 31px; } #codes p { font-size: 22px; }
+#debug { top: 1520px; height: 520px; }
+.term { top: 100px; }
+.row { height: 70px; }
+.row .bug { font-size: 38px; } .row .says { font-size: 32px; white-space: nowrap; } .row .q { font-size: 31px; } .row .q small { font-size: 22px; }
+#memes { top: 2040px; height: 420px; }
+#memes .grid { top: 14px; }
+#memes .meme { height: 394px; }
+#memes .meme img { height: 342px; top: -16px; }
+#memes .meme p { font-size: 24px; }
+#foot { top: 2460px; height: 132px; }
+#foot .big { top: 43px; } #foot .btn { top: 37px; } #foot .credit { top: 27px; }
+</style>
+</head>
+<body>
+
+<!-- ═════════ SPACE ═════════ -->
+<section id="space">
+  <img class="bg" src="art/hero.jpg">
+  <div class="shade"></div>
+  <div class="badge" style="left:1202px; top:107px">1</div>
+  <div class="badge" style="left:1608px; top:930px">2</div>
+  <div class="badge" style="left:1667px; top:676px">3</div>
+
+  <h1 class="display"><span class="a">BE THE</span><span class="b">PLAYER.</span><span class="c">NOT THE NPC.</span></h1>
+  <div class="sub">NPCs stand around and wait for things to happen. <em>Players make things happen.</em></div>
+  <div class="sub" style="top:531px; font-size:24px; font-weight:500; color:#AEB7E6">(Everyone starts as an NPC. You level up.)</div>
+
+  <div id="mars">
+    <img src="art/s-radio.png">
+    <div class="lab px">The one-call test</div>
+    <div class="q">Your ship breaks down on Mars. You get one radio call.<br>Who do you call? <em>Be the kid they would call.</em></div>
+  </div>
+
+  <div id="build">
+    <div class="head"><h2 class="cond">Build your rocket.</h2><div class="lede">Three parts. Miss one and you never reach orbit.</div></div>
+    <div class="parts">
+      <div class="part" style="border-color:var(--red)">
+        <div class="tag px"><span class="n" style="background:var(--red)">1</span>Nose cone</div>
+        <h3 class="cond">Think clearly</h3>
+        <p>Your guidance computer. Know exactly what problem you’re solving before you launch.</p>
+      </div>
+      <div class="part" style="border-color:var(--yellow)">
+        <div class="tag px"><span class="n" style="background:var(--yellow)">2</span>Engine</div>
+        <h3 class="cond">Start now</h3>
+        <p>Nothing moves until you light it. Try it. Every try teaches you something.</p>
+      </div>
+      <div class="part" style="border-color:var(--teal)">
+        <div class="tag px"><span class="n" style="background:var(--teal)">3</span>Fins</div>
+        <h3 class="cond">Think for yourself</h3>
+        <p>We reached the moon before suitcases had wheels. Everyone copied. Don’t copy. Check.</p>
+      </div>
+    </div>
+    <div class="tanks">
+      <div class="tank" style="border-color:var(--yellow); flex: 0 0 356px"><img src="art/s-fuel.png"><div class="txt"><b class="cond" style="color:var(--yellow)">Fuel your body.</b><span>Eat well. Sleep. Move.</span></div></div>
+      <div class="tank" style="border-color:var(--red); flex: 1"><img src="art/s-work.png" style="left:auto; right:-116px; top:-44px; width:150px"><div class="txt" style="padding-left:16px"><b class="cond" style="color:var(--red)">Work hard. You can outwork anyone.</b><span>Someone is always smarter. How hard you work is up to you.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CHEAT CODES ═════════ -->
+<section id="codes">
+  <div class="title cond">Six cheat codes<span class="px">(they work in real life)</span></div>
+  <div class="grid">
+    <div><div class="num px">Code 01</div><h3 class="cond">If it doesn’t break physics, it can be built.</h3><p>Self-landing rockets were “impossible” once.</p></div>
+    <div><div class="num px">Code 02</div><h3 class="cond">There’s no one right build.</h3><p>Same bricks, ten kids, ten ships. Build yours.</p></div>
+    <div><div class="num px">Code 03</div><h3 class="cond">Grown-ups are making it up too.</h3><p>Nobody has the full manual. Not even us. You don’t need permission.</p></div>
+    <div><div class="num px">Code 04</div><h3 class="cond">Nobody has to teach you.</h3><p>A 7-year-old learned business from YouTube. You can learn anything.</p></div>
+    <div><div class="num px">Code 05</div><h3 class="cond">Weird is a superpower.</h3><p>Normal gets forgotten. The odd thing you love is what people remember.</p></div>
+    <div><div class="num px">Code 06</div><h3 class="cond">There’s no pause button.</h3><p>Life is a long line of nows. Nobody presses start for you.</p></div>
+  </div>
+</section>
+
+<!-- ═════════ DEBUG ═════════ -->
+<section id="debug">
+  <div class="head"><h2 class="cond">Stuck? Debug it.</h2><div class="lede">Find your bug. Ask one question.</div></div>
+  <div class="term">
+    <div class="bar mono"><i style="background:#FF5436"></i><i style="background:#FFC42E"></i><i style="background:#2BD4C4"></i><span>debug_my_brain.exe</span></div>
+    <div class="row" style="border-top:0">
+      <div class="ln mono">01</div><div class="bug cond">The Fog</div><div class="says hand">“I don’t know what’s wrong.”</div><div class="arrow px">&gt;&gt;</div>
+      <div class="q">What exactly is the problem?<small>Say it in simple words. Write it. Draw it.</small></div>
+    </div>
+    <div class="row">
+      <div class="ln mono">02</div><div class="bug cond">Spaghetti</div><div class="says hand">“It’s way too complicated.”</div><div class="arrow px">&gt;&gt;</div>
+      <div class="q">What’s the simple, obvious thing to try?<small>Simple is not the same as dumb.</small></div>
+    </div>
+    <div class="row">
+      <div class="ln mono">03</div><div class="bug cond">Autopilot</div><div class="says hand">“But I always do it this way.”</div><div class="arrow px">&gt;&gt;</div>
+      <div class="q">What would I try if I were 10 times braver?<small>The first plan is not the only plan.</small></div>
+    </div>
+    <div class="row">
+      <div class="ln mono">04</div><div class="bug cond">Infinite Loop</div><div class="says hand">“What if it goes wrong?” (x100)</div><div class="arrow px">&gt;&gt;</div>
+      <div class="q">Then I’ll figure it out.<small>Whatever breaks, you can fix. What can you do right now?</small></div>
+    </div>
+    <div class="row">
+      <div class="ln mono">05</div><div class="bug cond">Boss Level</div><div class="says hand">“It’s too big. I can’t.”</div><div class="arrow px">&gt;&gt;</div>
+      <div class="q">What’s the tiniest first step?<small>Nobody starts at level 100. Do level 1.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ MEME CARDS ═════════ -->
+<section id="memes">
+  <div class="grid">
+    <div class="meme" style="transform:rotate(-1.2deg)"><img src="art/s-mouse.png"><p class="b">you must learn to proceed<br>without certainty</p></div>
+    <div class="meme" style="transform:rotate(1.0deg)"><img src="art/s-frog.png"><p class="b">“everybody says so”<br>is not a reason</p></div>
+    <div class="meme" style="transform:rotate(-0.7deg)"><img src="art/s-luck.png"><p class="b">the more you try,<br>the luckier you get</p></div>
+    <div class="meme" style="transform:rotate(1.2deg)"><img src="art/s-penguin.png"><p class="b">it was hard<br>i did it anyway</p></div>
+    <div class="meme" style="transform:rotate(-1.0deg)"><img src="art/s-raccoon.png"><p class="b">it blew up<br>now i have data</p></div>
+  </div>
+</section>
+
+<!-- ═════════ FOOTER ═════════ -->
+<section id="foot">
+  <div class="big display">THE MEANING OF LIFE? <i>LIVE IT.</i></div>
+  <div class="btn px">&gt; Press start</div>
+  <div class="credit">Big ideas by <b>George Mack</b> · <b>highagency.com</b><br>Then your dad and Claude cooked.<span class="love hand">From Dad. I love you.</span></div>
+</section>
+
+<div class="meme" style="position:absolute; left:1292px; top:634px; width:340px; height:80px; transform:rotate(-17deg); z-index:5"><p class="b" style="font-size:31px; line-height:1.08">whatever happens,<br>i’ll figure it out</p></div>
+<div class="meme" style="position:absolute; left:1410px; top:1490px; width:240px; height:250px; transform:rotate(4deg); z-index:5"><img src="art/s-coop.png" style="top:0; height:226px"><p class="b" style="font-size:22px">asking for help<br>is co-op mode</p></div>
+
+</body>
+</html>

@@ -17,6 +17,12 @@ PY
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
   --print-to-pdf=high-agency-poster-bleed.pdf "file://$PWD/.bleed.html" 2>/dev/null
 rm -f .bleed.html
+# 24x36 in version (taller layout), kept beside the 18x24.
+python3 make_24x36.py
+"$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf=high-agency-poster-24x36.pdf "file://$PWD/poster-24x36.html" 2>/dev/null
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=2304,3456 \
+  --screenshot=preview-24x36.png "file://$PWD/poster-24x36.html" 2>/dev/null
 # Sticker sheet: letter size, PDF and 300 dpi PNG.
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
   --print-to-pdf=stickers/sticker-sheet.pdf "file://$PWD/stickers/sheet.html" 2>/dev/null
