@@ -7,6 +7,7 @@
 @font-face { font-family: "Bowlby One"; src: url(fonts/BowlbyOne.woff2) format("woff2"); }
 @font-face { font-family: "Archivo"; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
 @font-face { font-family: "Caveat Brush"; src: url(fonts/CaveatBrush.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant"; src: url(fonts/Cormorant-600.woff2) format("woff2"); font-weight: 600; }
 @font-face { font-family: "Silkscreen"; src: url(fonts/Silkscreen-400.woff2) format("woff2"); font-weight: 400; }
 @font-face { font-family: "Silkscreen"; src: url(fonts/Silkscreen-700.woff2) format("woff2"); font-weight: 700; }
 @font-face { font-family: "Space Mono"; src: url(fonts/SpaceMono-700.woff2) format("woff2"); font-weight: 700; }
@@ -102,19 +103,13 @@ h2 { font-size: 70px; line-height: .95; }
 .row .q { font-size: 29px; font-weight: 800; line-height: 1.08; }
 .row .q small { display: block; font-size: 20.5px; font-weight: 500; margin-top: 2px; color: #C9CCE6; }
 
-/* ───────── WRIGHT ───────── */
-#wright { top: 1900px; height: 288px; background: var(--purple); color: var(--paper); }
-#wright .left { position: absolute; left: 96px; top: 30px; width: 590px; }
-#wright h2 { font-size: 55px; }
-#wright .chain { font-size: 23.5px; font-weight: 800; margin-top: 10px; white-space: nowrap; color: var(--yellow); }
-#wright .chain span { color: var(--paper); padding: 0 3px; }
-#wright .end { font-size: 21.5px; margin-top: 9px; line-height: 1.27; }
-#wright .end b { color: var(--yellow); font-weight: 800; white-space: nowrap; }
-#wright .probs { position: absolute; left: 716px; right: 102px; top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.prob { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 14px 14px 12px; height: 210px; box-shadow: 6px 6px 0 var(--ink); }
-.prob .p { font-size: 17px; color: var(--purple); }
-.prob h4 { font-size: 28px; line-height: .98; margin-top: 5px; }
-.prob .f { font-size: 19.5px; line-height: 1.2; margin-top: 7px; }
+/* ───────── CREATURES ───────── */
+#memes { top: 1900px; height: 288px; background: var(--purple); }
+#memes .grid { position: absolute; left: 96px; right: 100px; top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.meme { background: #F3EEE0; height: 226px; border-radius: 6px; box-shadow: 7px 7px 0 var(--ink); display: grid; grid-template-columns: 150px 1fr; align-items: center; padding: 0 16px 0 8px; position: relative; }
+.meme svg { width: 150px; }
+.meme p { font-family: "Cormorant", serif; font-weight: 600; font-size: 31px; line-height: 1.04; color: #2E2A26; padding-left: 6px; }
+.meme::before { content: ""; position: absolute; left: 50%; top: -11px; width: 74px; height: 24px; margin-left: -37px; background: rgba(255,196,46,.92); transform: rotate(-3deg); }
 
 /* ───────── FOOTER ───────── */
 #foot { top: 2188px; height: 116px; background: var(--red); color: var(--paper); }
@@ -243,18 +238,103 @@ h2 { font-size: 70px; line-height: .95; }
   </div>
 </section>
 
-<!-- ═════════ WRIGHT ═════════ -->
-<section id="wright">
-  <div class="left">
-    <h2 class="cond">Two brothers from a bike shop</h2>
-    <div class="chain">Birds fly <span>→</span> so flying is possible <span>→</span> so we can fly.</div>
-    <div class="end">A newspaper said it would take a million years. On <b>Dec 17, 1903</b>, Wilbur Wright flew <b>852 feet</b>. 66 years later, a piece of that plane rode to the <b>Moon</b>.</div>
-  </div>
-  <div class="probs">
-    <div class="prob"><div class="p px">Level 1</div><h4 class="cond">Not enough wind at home</h4><div class="f">They checked weather records and found the windiest beach.</div></div>
-    <div class="prob"><div class="p px">Level 2</div><h4 class="cond">It was 700 miles away</h4><div class="f">They took a train and lived in a tent on the sand.</div></div>
-    <div class="prob"><div class="p px">Level 3</div><h4 class="cond">Nobody could steer</h4><div class="f">They watched birds turn, then tested 200 wing shapes.</div></div>
-    <div class="prob"><div class="p px">Level 4</div><h4 class="cond">Every engine was too heavy</h4><div class="f">So they built their own, with their mechanic, Charlie.</div></div>
+<!-- ═════════ CREATURES ═════════ -->
+<section id="memes">
+  <div class="grid">
+
+    <div class="meme" style="transform:rotate(-1.4deg)">
+      <svg viewBox="0 0 160 200">
+        <ellipse cx="80" cy="183" rx="62" ry="13" fill="#93A58C"/>
+        <path d="M42 170 Q8 176 14 148" fill="none" stroke="#CDAAA0" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="48" cy="88" r="12" fill="#B9AA96"/><circle cx="48" cy="88" r="7" fill="#DDB7AE"/>
+        <ellipse cx="78" cy="130" rx="45" ry="48" fill="#A99C88"/>
+        <ellipse cx="85" cy="142" rx="27" ry="32" fill="#E8E1D1"/>
+        <ellipse cx="64" cy="178" rx="10" ry="4.5" fill="#DDB7AE"/><ellipse cx="98" cy="178" rx="10" ry="4.5" fill="#DDB7AE"/>
+        <path d="M128 62 L122 182" stroke="#7A6248" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="129" cy="54" r="11" fill="#9BA79C"/><path d="M120 62 L138 64" stroke="#C8B87A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 96 Q70 44 98 10 Q106 52 118 92 Z" fill="#9DC2B1"/>
+        <path d="M98 10 Q106 52 118 92 L100 94 Q98 50 98 10 Z" fill="#8AB09F"/>
+        <ellipse cx="79" cy="94" rx="52" ry="11" fill="#8AB09F"/>
+        <path d="M70 56 l12 -3 l3 11 l-12 3 z" fill="#C8B87A"/>
+        <circle cx="66" cy="114" r="4.6" fill="#1E1B18"/><circle cx="97" cy="114" r="4.6" fill="#1E1B18"/>
+        <circle cx="67.5" cy="112.5" r="1.4" fill="#fff"/><circle cx="98.5" cy="112.5" r="1.4" fill="#fff"/>
+        <ellipse cx="82" cy="127" rx="4.2" ry="3.2" fill="#D9968C"/>
+        <path d="M74 128 L56 124 M74 131 L57 134 M90 128 L108 124 M90 131 L107 134" stroke="#6E6457" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="123" cy="132" r="6.5" fill="#DDB7AE"/><circle cx="54" cy="146" r="6.5" fill="#DDB7AE"/>
+      </svg>
+      <p>you must learn to proceed without certainty</p>
+    </div>
+
+    <div class="meme" style="transform:rotate(1.2deg)">
+      <svg viewBox="0 0 160 200">
+        <ellipse cx="78" cy="184" rx="62" ry="12" fill="#93A58C"/>
+        <path d="M146 44 L122 122" stroke="#7A6248" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="38" cy="172" rx="24" ry="10" fill="#6F9A5C"/><ellipse cx="114" cy="172" rx="24" ry="10" fill="#6F9A5C"/>
+        <ellipse cx="76" cy="140" rx="46" ry="40" fill="#86AD6E"/>
+        <ellipse cx="76" cy="150" rx="30" ry="27" fill="#DFE7BD"/>
+        <path d="M104 132 Q118 132 124 120" fill="none" stroke="#86AD6E" stroke-width="10" stroke-linecap="round"/>
+        <path d="M46 134 Q36 148 44 160" fill="none" stroke="#6F9A5C" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="76" cy="96" rx="45" ry="30" fill="#86AD6E"/>
+        <circle cx="52" cy="70" r="17" fill="#86AD6E"/><circle cx="100" cy="70" r="17" fill="#86AD6E"/>
+        <circle cx="52" cy="70" r="10.5" fill="#FBF8EE"/><circle cx="100" cy="70" r="10.5" fill="#FBF8EE"/>
+        <circle cx="54" cy="71" r="5" fill="#1E1B18"/><circle cx="102" cy="71" r="5" fill="#1E1B18"/>
+        <circle cx="52" cy="70" r="14.5" fill="none" stroke="#3A342E" stroke-width="2.6"/><circle cx="100" cy="70" r="14.5" fill="none" stroke="#3A342E" stroke-width="2.6"/>
+        <path d="M66.5 70 L85.5 70" stroke="#3A342E" stroke-width="2.6"/>
+        <path d="M50 102 Q76 116 102 102" fill="none" stroke="#4E6B40" stroke-width="3" stroke-linecap="round"/>
+        <path d="M76 122 l-14 -7 v14 z M76 122 l14 -7 v14 z" fill="#C9604E"/><circle cx="76" cy="122" r="3.5" fill="#A84A3B"/>
+      </svg>
+      <p>nobody knows what they’re doing. do it anyway.</p>
+    </div>
+
+    <div class="meme" style="transform:rotate(-0.8deg)">
+      <svg viewBox="0 0 160 200">
+        <ellipse cx="80" cy="180" rx="68" ry="11" fill="#93A58C"/>
+        <path d="M122 104 L114 76 M134 104 L142 78" stroke="#E2C9A0" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="113" cy="73" r="5.5" fill="#1E1B18"/><circle cx="143" cy="75" r="5.5" fill="#1E1B18"/>
+        <circle cx="114.5" cy="71.5" r="1.5" fill="#fff"/><circle cx="144.5" cy="73.5" r="1.5" fill="#fff"/>
+        <rect x="14" y="154" width="130" height="22" rx="11" fill="#E2C9A0"/>
+        <rect x="114" y="98" width="30" height="76" rx="15" fill="#E2C9A0"/>
+        <path d="M124 126 Q130 132 137 126" fill="none" stroke="#8E6B48" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="64" cy="122" r="44" fill="#C98A5A"/>
+        <path d="M64 124 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0" fill="none" stroke="#8E5A36" stroke-width="5" stroke-linecap="round"/>
+        <g transform="rotate(-8 62 62)">
+          <path d="M22 54 L4 62 L22 70 Z" fill="#E9A23B"/><path d="M24 57 L12 62 L24 67 Z" fill="#F6D777"/>
+          <path d="M26 46 L14 40 L26 60 Z M26 78 L14 84 L26 64 Z" fill="#9DC2B1"/>
+          <rect x="24" y="50" width="62" height="24" rx="4" fill="#F7F3E8" stroke="#B9B4A6" stroke-width="1.5"/>
+          <path d="M86 50 Q108 54 112 62 Q108 70 86 74 Z" fill="#C9604E"/>
+          <circle cx="62" cy="62" r="6" fill="#7F9FB5"/>
+        </g>
+      </svg>
+      <p>slow is fine. stopped is not.</p>
+    </div>
+
+    <div class="meme" style="transform:rotate(1.5deg)">
+      <svg viewBox="0 0 160 200">
+        <ellipse cx="80" cy="184" rx="60" ry="11" fill="#93A58C"/>
+        <path d="M112 160 Q146 166 138 132" fill="none" stroke="#E3A45C" stroke-width="9" stroke-linecap="round"/>
+        <rect x="52" y="164" width="24" height="20" rx="7" fill="#B9B4A6"/><rect x="84" y="164" width="24" height="20" rx="7" fill="#B9B4A6"/>
+        <ellipse cx="38" cy="142" rx="11" ry="21" fill="#F1EEE6" stroke="#B9B4A6" stroke-width="2" transform="rotate(14 38 142)"/>
+        <ellipse cx="122" cy="142" rx="11" ry="21" fill="#F1EEE6" stroke="#B9B4A6" stroke-width="2" transform="rotate(-14 122 142)"/>
+        <rect x="44" y="108" width="72" height="66" rx="26" fill="#F1EEE6" stroke="#B9B4A6" stroke-width="2"/>
+        <rect x="62" y="134" width="36" height="20" rx="4" fill="#9DC2B1"/>
+        <circle cx="71" cy="144" r="3.5" fill="#C9604E"/><circle cx="81" cy="144" r="3.5" fill="#E9C34F"/><circle cx="91" cy="144" r="3.5" fill="#F7F3E8"/>
+        <circle cx="80" cy="72" r="48" fill="#D6E8EE"/>
+        <path d="M56 60 L58 30 L76 50 Z M104 60 L102 30 L84 50 Z" fill="#E3A45C"/>
+        <path d="M60 52 L60 40 L68 49 Z M100 52 L100 40 L92 49 Z" fill="#DDB7AE"/>
+        <circle cx="80" cy="78" r="31" fill="#E3A45C"/>
+        <path d="M72 50 L74 60 M80 48 L80 59 M88 50 L86 60" stroke="#B9783A" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="80" cy="90" rx="15" ry="11" fill="#F6E6CF"/>
+        <circle cx="67" cy="76" r="4.6" fill="#1E1B18"/><circle cx="93" cy="76" r="4.6" fill="#1E1B18"/>
+        <circle cx="68.5" cy="74.5" r="1.4" fill="#fff"/><circle cx="94.5" cy="74.5" r="1.4" fill="#fff"/>
+        <path d="M76.5 85 L83.5 85 L80 89 Z" fill="#D9968C"/>
+        <path d="M80 89 Q76 95 72 92 M80 89 Q84 95 88 92" fill="none" stroke="#6E5338" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M62 88 L44 84 M62 92 L45 95 M98 88 L116 84 M98 92 L115 95" stroke="#6E6457" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="80" cy="72" r="48" fill="none" stroke="#B9B4A6" stroke-width="5"/>
+        <path d="M46 56 Q54 36 72 30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      </svg>
+      <p>scared and doing it anyway is called brave.</p>
+    </div>
+
   </div>
 </section>
 
