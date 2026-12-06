@@ -111,10 +111,11 @@ h2 { font-size: 70px; line-height: .95; }
 
 /* ───────── MEME CARDS ───────── */
 #memes { top: 1870px; height: 330px; background: linear-gradient(rgba(106,75,240,.3), rgba(106,75,240,.3)), url(art/tex-purple.jpg) center/cover; }
-#memes .grid { position: absolute; left: 96px; right: 100px; top: 26px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+#memes .grid { position: absolute; left: 96px; right: 100px; top: 26px; display: grid; grid-template-columns: 1fr 1fr 420px 1fr 1fr; gap: 20px; }
 .meme { height: 276px; border-radius: 8px; box-shadow: 7px 7px 0 var(--ink); position: relative; overflow: hidden; background: #ccc; }
 .meme img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .meme p { position: absolute; left: 6px; right: 6px; text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 24.5px; line-height: 1.04; letter-spacing: .025em; color: #fff; -webkit-text-stroke: 4.5px #14110F; paint-order: stroke fill; }
+.duo p { font-size: 21px; } .duo p.l { right: 50%; } .duo p.r { left: 50%; }
 .meme p.t { top: 9px; } .meme p.b { bottom: 10px; }
 
 /* ───────── FOOTER ───────── */
@@ -207,7 +208,7 @@ h2 { font-size: 70px; line-height: .95; }
     </div>
     <div class="row">
       <div class="ln mono">04</div><div class="bug cond">Infinite Loop</div><div class="says hand">“What if it goes wrong?” (x100)</div><div class="arrow px">&gt;&gt;</div>
-      <div class="q">What can I do about it right now?<small>Call it an experiment. Experiments don’t fail. They give you data.</small></div>
+      <div class="q">Then I’ll figure it out.<small>Whatever breaks, you can fix. What can you do right now?</small></div>
     </div>
     <div class="row">
       <div class="ln mono">05</div><div class="bug cond">Boss Level</div><div class="says hand">“It’s too big. I can’t.”</div><div class="arrow px">&gt;&gt;</div>
@@ -221,7 +222,7 @@ h2 { font-size: 70px; line-height: .95; }
   <div class="grid">
     <div class="meme" style="transform:rotate(-1.2deg)"><img src="art/mouse.jpg"><p class="t">you must learn<br>to proceed</p><p class="b">without certainty</p></div>
     <div class="meme" style="transform:rotate(1.0deg)"><img src="art/frog.jpg"><p class="t">“everybody says so”</p><p class="b">is not a reason</p></div>
-    <div class="meme" style="transform:rotate(-0.7deg)"><img src="art/capybara.jpg"><p class="t">panicking is not a plan</p><p class="b">what is the<br>actual problem?</p></div>
+    <div class="meme duo" style="transform:rotate(-0.7deg)"><img src="art/calm.jpg"><p class="t l">waiting for it<br>to break</p><p class="t r">whatever breaks,<br>i can fix it</p><p class="b">same ship. same alarms. calm wins.</p></div>
     <div class="meme" style="transform:rotate(1.2deg)"><img src="art/penguin.jpg"><p class="t">it was hard</p><p class="b">i did it anyway</p></div>
     <div class="meme" style="transform:rotate(-1.0deg)"><img src="art/raccoon.jpg"><p class="t">it blew up</p><p class="b">now i have data</p></div>
   </div>
@@ -234,6 +235,7 @@ h2 { font-size: 70px; line-height: .95; }
   <div class="credit">Big ideas by <b>George Mack</b> · <b>highagency.com</b><br>Then your dad and Claude cooked.<span class="love hand">From Dad. I love you.</span></div>
 </section>
 
+<div class="meme" style="position:absolute; left:946px; top:24px; width:212px; height:192px; transform:rotate(-4deg); z-index:5; border:4px solid var(--ink)"><img src="art/pilot.jpg"><p class="t" style="font-size:19.5px; top:6px">whatever happens</p><p class="b" style="font-size:19.5px; bottom:7px">i’ll figure it out</p></div>
 <div class="meme" style="position:absolute; left:1436px; top:1388px; width:200px; height:204px; transform:rotate(4deg); z-index:5; border:4px solid var(--ink)"><img src="art/coop.jpg"><p class="t" style="font-size:19.5px; top:6px">asking for help</p><p class="b" style="font-size:19.5px; bottom:7px">is co-op mode</p></div>
 
 </body>

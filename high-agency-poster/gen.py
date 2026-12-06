@@ -49,6 +49,14 @@ ICON = ("Painterly digital illustration that looks like a soft, slightly smudged
 SCENES.update({
  "coop": ("1024x1024", STYLE.format(bg="teal-green") + "a small green gecko lizard gamer sitting on a beanbag, wearing a big chunky gaming headset "
    "with a microphone, gripping a game controller with both hands, mouth open calling out to its teammates, excited and focused, lit by the blue glow of a screen."),
+ "pilot": ("1024x1024", STYLE.format(bg="deep navy starry") + "a small bearded dragon lizard pilot in a worn leather flight jacket and goggles pushed up on its "
+   "forehead, sitting in a tiny open spaceship cockpit, both hands steady on the control stick, perfectly calm with a small confident smile, while red "
+   "warning lights flash on the dashboard and big rocks of an asteroid field drift close all around."),
+ "calm": ("1536x1024", PAINT + "A wide picture split down the middle into two halves by a thin dark vertical line, showing the same small bearded "
+   "dragon lizard pilot in the same tiny spaceship cockpit twice, with the same red warning lights flashing and the same asteroids outside in both halves. "
+   "Left half: cold grey-blue light, the pilot is terrified, hunched and frozen, eyes huge, sweating, claws over its mouth, not touching the controls. "
+   "Right half: warm golden light with a glowing halo behind its head, the same pilot is calm with a small confident smile, goggles pushed up, both hands "
+   "steady on the control stick, a wrench tucked in its jacket pocket. In each half the pilot is centered and large. Keep the top fifth and bottom fifth of the picture darker and plain for captions."),
  "radio": ("1024x1024", ICON + "a green frog astronaut in a white space suit with a clear bubble helmet, standing on the dusty red surface of Mars, "
    "holding a chunky handheld radio with a long antenna up to its helmet and calling for help, a small broken rocket smoking behind it, dark starry sky."),
  "fuel": ("1024x1024", ICON + "a happy pink axolotl in a small astronaut suit with the helmet off, hugging a huge orange carrot and taking a big bite, "
