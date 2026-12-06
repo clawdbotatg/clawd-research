@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happen to Life — a high agency poster for kids</title>
+<style>
+@font-face { font-family: "Bowlby One"; src: url(fonts/BowlbyOne.woff2) format("woff2"); }
+@font-face { font-family: "Archivo"; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Caveat Brush"; src: url(fonts/CaveatBrush.woff2) format("woff2"); }
+
+@page { size: 18in 24in; margin: 0; }
+:root {
+  --paper: #F7EEDB;
+  --ink: #17233F;
+  --red: #EF4D2B;
+  --yellow: #FFC42E;
+  --teal: #17998F;
+  --sky: #BFE4EC;
+  --sand: #EBD9B4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1728px; height: 2304px; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: "Archivo", sans-serif; font-weight: 500;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  position: relative; overflow: hidden;
+}
+.display { font-family: "Bowlby One", sans-serif; font-weight: 400; }
+.cond { font-family: "Archivo", sans-serif; font-stretch: 68%; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; }
+.hand { font-family: "Caveat Brush", cursive; font-weight: 400; }
+section { position: absolute; left: 0; width: 1728px; }
+.pad { padding-left: 96px; padding-right: 96px; }
+
+/* ───────── HERO ───────── */
+#hero { top: 0; height: 600px; background: var(--sky); overflow: hidden; }
+#hero .sun { position: absolute; right: 80px; top: 50px; width: 500px; height: 500px; border-radius: 50%; background: var(--yellow); }
+#hero .dune1 { position: absolute; left: 0; bottom: 0; width: 1728px; height: 150px; }
+.kicker { position: absolute; left: 96px; top: 62px; font-size: 30px; letter-spacing: .14em; }
+.kicker b { background: var(--ink); color: var(--paper); padding: 6px 16px 5px; margin-right: 14px; letter-spacing: .14em; }
+h1 { position: absolute; left: 88px; top: 104px; font-size: 220px; line-height: .9; letter-spacing: -.01em; }
+h1 .dot { color: var(--red); }
+.sub { position: absolute; left: 96px; top: 512px; font-size: 39px; font-weight: 600; line-height: 1.15; }
+.sub em { font-style: normal; background: var(--yellow); padding: 0 8px; }
+#flyer { position: absolute; right: 122px; top: 120px; width: 420px; transform: rotate(-7deg); }
+.bird { position: absolute; }
+
+/* ───────── TRICYCLE ───────── */
+#trike { top: 600px; height: 445px; }
+#trike .art { position: absolute; left: 66px; top: 36px; width: 590px; }
+#trike .head { position: absolute; left: 690px; top: 44px; }
+h2 { font-size: 70px; line-height: .95; }
+.lede { font-size: 27px; font-weight: 500; margin-top: 8px; }
+.wheels { position: absolute; left: 690px; top: 164px; right: 96px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.wheel { border-top: 10px solid var(--ink); padding-top: 14px; }
+.wheel .n { display: inline-flex; width: 50px; height: 50px; border-radius: 50%; border: 6px solid var(--ink); align-items: center; justify-content: center; font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+.wheel h3 { font-size: 43px; line-height: .95; }
+.wheel p { font-size: 23px; line-height: 1.24; margin-top: 8px; }
+.note { position: absolute; font-size: 34px; line-height: 1; color: var(--red); }
+
+/* ───────── FIVE THINGS ───────── */
+#five { top: 1045px; height: 330px; background: var(--ink); color: var(--paper); }
+#five .title { position: absolute; left: 96px; top: 28px; font-size: 44px; color: var(--yellow); }
+#five .grid { position: absolute; left: 96px; right: 96px; top: 92px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
+#five .item { position: relative; padding-left: 0; }
+#five .num { font-size: 56px; line-height: 1; color: var(--yellow); }
+#five h3 { font-size: 33px; line-height: .98; margin-top: 4px; }
+#five p { font-size: 22px; line-height: 1.25; margin-top: 8px; color: #E9E2D2; font-weight: 400; }
+
+/* ───────── STUCK ───────── */
+#stuck { top: 1375px; height: 490px; }
+#stuck .head { position: absolute; left: 96px; top: 34px; }
+#stuck .rows { position: absolute; left: 96px; right: 96px; top: 112px; }
+.row { display: grid; grid-template-columns: 66px 296px 356px 58px 1fr; align-items: center; height: 72px; border-bottom: 3px solid var(--ink); }
+.row:first-child { border-top: 3px solid var(--ink); }
+.row .ico { width: 52px; height: 52px; }
+.row .trap { font-size: 35px; line-height: 1; }
+.row .says { font-size: 31px; color: var(--teal); line-height: 1; }
+.row .arrow { font-size: 40px; font-weight: 900; color: var(--red); }
+.row .q { font-size: 30px; font-weight: 800; line-height: 1.08; }
+.row .q small { display: block; font-size: 21px; font-weight: 500; margin-top: 2px; }
+.colhead { position: absolute; top: 96px; font-size: 20px; letter-spacing: .14em; font-weight: 800; text-transform: uppercase; opacity: .65; }
+
+/* ───────── WRIGHT ───────── */
+#wright { top: 1865px; height: 321px; background: var(--yellow); }
+#wright .left { position: absolute; left: 96px; top: 36px; width: 580px; }
+#wright h2 { font-size: 57px; }
+#wright .chain { font-size: 23.5px; font-weight: 800; margin-top: 12px; line-height: 1.25; white-space: nowrap; }
+#wright .chain span { color: var(--red); font-weight: 900; padding: 0 3px; }
+#wright .end { font-size: 23px; margin-top: 12px; line-height: 1.28; }
+#wright .probs { position: absolute; left: 712px; right: 102px; top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.prob { background: var(--paper); border: 4px solid var(--ink); border-radius: 14px; padding: 16px 14px 12px; height: 228px; box-shadow: 6px 6px 0 var(--ink); }
+.prob .p { font-size: 17px; letter-spacing: .12em; font-weight: 800; color: var(--red); text-transform: uppercase; }
+.prob h4 { font-size: 28px; line-height: .98; margin-top: 3px; }
+.prob .f { font-size: 20px; line-height: 1.2; margin-top: 7px; }
+
+/* ───────── FOOTER ───────── */
+#foot { top: 2186px; height: 118px; background: var(--red); color: var(--paper); }
+#foot .big { position: absolute; left: 96px; top: 30px; font-size: 56px; line-height: 1; }
+#foot .big i { font-style: normal; color: var(--yellow); }
+#foot .credit { position: absolute; right: 96px; top: 24px; text-align: right; font-size: 18px; line-height: 1.35; font-weight: 500; }
+#foot .credit b { font-weight: 800; }
+
+/* stickers */
+.sticker { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; border: 5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); z-index: 5; }
+.sticker div { line-height: .98; }
+</style>
+</head>
+<body>
+
+<!-- ═════════ HERO ═════════ -->
+<section id="hero">
+  <div class="sun"></div>
+  <svg class="dune1" viewBox="0 0 1728 150" preserveAspectRatio="none">
+    <path d="M0 150 L0 96 C 260 40, 520 120, 820 84 S 1380 20, 1728 70 L1728 150 Z" fill="#EBD9B4"/>
+    <path d="M0 150 L0 126 C 300 96, 700 150, 1050 118 S 1500 86, 1728 112 L1728 150 Z" fill="#F7EEDB"/>
+  </svg>
+
+  <!-- birds -->
+  <svg class="bird" style="left:1076px; top:318px; width:58px" viewBox="0 0 70 30"><path d="M4 22 Q18 2 35 20 Q52 2 66 22" fill="none" stroke="#17233F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="bird" style="left:1246px; top:36px; width:40px" viewBox="0 0 70 30"><path d="M4 22 Q18 2 35 20 Q52 2 66 22" fill="none" stroke="#17233F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="bird" style="left:1630px; top:60px; width:46px" viewBox="0 0 70 30"><path d="M4 22 Q18 2 35 20 Q52 2 66 22" fill="none" stroke="#17233F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+  <!-- Wright Flyer -->
+  <svg id="flyer" viewBox="0 0 430 220">
+    <g stroke="#17233F" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- rear rudder booms -->
+      <path d="M150 78 L40 96 M150 132 L40 112" stroke-width="5"/>
+      <path d="M30 78 L52 78 L52 130 L30 130 Z" fill="#EF4D2B" stroke-width="6"/>
+      <!-- front elevator booms -->
+      <path d="M300 78 L392 92 M300 132 L392 118" stroke-width="5"/>
+      <path d="M366 88 L424 82 M366 122 L424 116" stroke-width="9"/>
+      <path d="M394 86 L394 120" stroke-width="5"/>
+      <!-- struts -->
+      <path d="M110 72 L110 136 M160 72 L160 136 M210 72 L210 136 M260 72 L260 136 M310 72 L310 136" stroke-width="5"/>
+      <path d="M110 72 L160 136 M160 72 L110 136 M260 72 L310 136 M310 72 L260 136" stroke-width="2.5"/>
+      <!-- wings -->
+      <path d="M78 70 L346 70" stroke-width="15"/>
+      <path d="M78 138 L346 138" stroke-width="15"/>
+      <!-- skids -->
+      <path d="M150 146 L150 168 M270 146 L270 168 M120 170 L330 170 Q346 170 352 158" stroke-width="5"/>
+      <!-- props -->
+      <ellipse cx="176" cy="104" rx="5" ry="27" fill="#17233F" stroke-width="2"/>
+      <ellipse cx="244" cy="104" rx="5" ry="27" fill="#17233F" stroke-width="2"/>
+      <!-- pilot -->
+      <circle cx="214" cy="126" r="8" fill="#17233F" stroke="none"/>
+    </g>
+  </svg>
+
+  <div class="kicker cond"><b>How to be high agency</b>A field guide for kids who do things</div>
+  <h1 class="display">HAPPEN<br>TO LIFE<span class="dot">.</span></h1>
+  <div class="sub">Life isn’t something that happens to you. <em>You happen to it.</em></div>
+</section>
+
+<!-- ═════════ TRICYCLE ═════════ -->
+<section id="trike">
+  <svg class="art" viewBox="0 0 580 380">
+    <g stroke="#17233F" stroke-linecap="round" stroke-linejoin="round">
+      <!-- ground -->
+      <path d="M20 358 L560 358" stroke-width="6" fill="none" stroke-dasharray="2 18"/>
+      <!-- far rear wheel (yellow) -->
+      <circle cx="196" cy="262" r="76" fill="#FFC42E" stroke-width="16"/>
+      <circle cx="196" cy="262" r="12" fill="#17233F"/>
+      <!-- rear axle -->
+      <path d="M118 282 L196 262" stroke-width="12" fill="none"/>
+      <!-- frame -->
+      <path d="M150 276 C 210 180, 300 150, 396 128" stroke-width="18" fill="none"/>
+      <!-- seat post + seat -->
+      <path d="M238 196 L226 150" stroke-width="12" fill="none"/>
+      <path d="M176 138 Q226 122 276 146 L262 160 Q222 148 180 156 Z" fill="#17233F" stroke-width="8"/>
+      <!-- fork -->
+      <path d="M384 78 L412 150 L430 236" stroke-width="16" fill="none"/>
+      <!-- front wheel (red) -->
+      <circle cx="430" cy="236" r="112" fill="#EF4D2B" stroke-width="18"/>
+      <g stroke-width="5" fill="none" opacity=".9">
+        <path d="M430 124 L430 348 M318 236 L542 236 M351 157 L509 315 M509 157 L351 315"/>
+      </g>
+      <circle cx="430" cy="236" r="20" fill="#17233F"/>
+      <!-- pedals -->
+      <path d="M430 236 L468 262" stroke-width="10" fill="none"/>
+      <path d="M452 270 L486 256" stroke-width="14" fill="none"/>
+      <!-- handlebar -->
+      <path d="M330 66 Q384 60 420 44" stroke-width="16" fill="none"/>
+      <path d="M322 68 L346 64" stroke-width="24" stroke="#17998F" fill="none"/>
+      <path d="M404 50 L426 40" stroke-width="24" stroke="#17998F" fill="none"/>
+      <!-- near rear wheel (teal) -->
+      <circle cx="118" cy="282" r="76" fill="#17998F" stroke-width="16"/>
+      <g stroke-width="4" fill="none" opacity=".9"><path d="M118 206 L118 358 M42 282 L194 282 M64 228 L172 336 M172 228 L64 336"/></g>
+      <circle cx="118" cy="282" r="14" fill="#17233F"/>
+    </g>
+  </svg>
+
+  <div class="head">
+    <h2 class="cond">Ride the tricycle.</h2>
+    <div class="lede">High agency rolls on three wheels. Take one off and you tip over.</div>
+  </div>
+
+  <div class="wheels">
+    <div class="wheel" style="border-color:var(--teal)">
+      <div class="n" style="background:var(--teal); color:var(--paper)">1</div>
+      <h3 class="cond">Think<br>clearly</h3>
+      <p>Work out what the real problem is before you try to fix it.</p>
+    </div>
+    <div class="wheel" style="border-color:var(--red)">
+      <div class="n" style="background:var(--red); color:var(--paper)">2</div>
+      <h3 class="cond">Start<br>now</h3>
+      <p>Don’t wait to feel ready. Try something, see what happens, try again.</p>
+    </div>
+    <div class="wheel" style="border-color:var(--yellow)">
+      <div class="n" style="background:var(--yellow)">3</div>
+      <h3 class="cond">Think for<br>yourself</h3>
+      <p>“Everybody says so” isn’t a reason. Who says? How do they know? Go check.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FIVE THINGS ═════════ -->
+<section id="five">
+  <div class="title cond">Five things to know</div>
+  <div class="grid">
+    <div class="item"><div class="num display">1</div><h3 class="cond">If it doesn’t break physics, it can be done.</h3><p>“Impossible” usually means nobody has figured it out yet.</p></div>
+    <div class="item"><div class="num display">2</div><h3 class="cond">There is no one right way.</h3><p>One great song took years to write. Another took fifteen minutes. Find your way.</p></div>
+    <div class="item"><div class="num display">3</div><h3 class="cond">Grown-ups are making it up too.</h3><p>Nobody has it all figured out. Not even us. You don’t need permission to try.</p></div>
+    <div class="item"><div class="num display">4</div><h3 class="cond">Weird is good.</h3><p>Normal gets forgotten. The odd thing you love is the thing people remember.</p></div>
+    <div class="item"><div class="num display">5</div><h3 class="cond">There is only now.</h3><p>Life is a long line of nows. This is one of them. Use it.</p></div>
+  </div>
+</section>
+
+<!-- ═════════ STUCK ═════════ -->
+<section id="stuck">
+  <div class="head"><h2 class="cond">Stuck? Find your trap. Ask one question.</h2></div>
+  <div class="rows">
+    <div class="row">
+      <svg class="ico" viewBox="0 0 52 52"><path d="M14 36 a9 9 0 0 1 1-18 a12 12 0 0 1 23 2 a8 8 0 0 1 0 16 Z" fill="#BFE4EC" stroke="#17233F" stroke-width="4" stroke-linejoin="round"/></svg>
+      <div class="trap cond">The Fog</div>
+      <div class="says hand">“I don’t know what’s wrong.”</div>
+      <div class="arrow">→</div>
+      <div class="q">What exactly is the problem?<small>Say it in simple words. Write it. Draw it.</small></div>
+    </div>
+    <div class="row">
+      <svg class="ico" viewBox="0 0 52 52"><path d="M8 30 C 8 10, 30 8, 30 22 S 12 40, 22 42 S 44 34, 40 20 S 20 14, 18 28 S 36 40, 44 34" fill="none" stroke="#17233F" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="trap cond">The Tangle</div>
+      <div class="says hand">“It’s way too complicated.”</div>
+      <div class="arrow">→</div>
+      <div class="q">What’s the simple, obvious thing to try?<small>Simple is not the same as dumb.</small></div>
+    </div>
+    <div class="row">
+      <svg class="ico" viewBox="0 0 52 52"><path d="M26 8 L26 46 M26 14 L44 14 L38 20 L44 26 L26 26" fill="#EF4D2B" stroke="#17233F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div class="trap cond">The Old Plan</div>
+      <div class="says hand">“But I always do it this way.”</div>
+      <div class="arrow">→</div>
+      <div class="q">What would I try if I were 10 times braver?<small>The first plan is not the only plan.</small></div>
+    </div>
+    <div class="row">
+      <svg class="ico" viewBox="0 0 52 52"><path d="M40 20 A15 15 0 1 0 41 30" fill="none" stroke="#17233F" stroke-width="4.5" stroke-linecap="round"/><path d="M30 18 L41 21 L43 10" fill="none" stroke="#17233F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="trap cond">The Worry Loop</div>
+      <div class="says hand">“What if it goes wrong?”</div>
+      <div class="arrow">→</div>
+      <div class="q">What can I do about it right now?<small>Call it an experiment. Experiments can’t fail.</small></div>
+    </div>
+    <div class="row">
+      <svg class="ico" viewBox="0 0 52 52"><path d="M4 44 L22 12 L32 28 L37 21 L48 44 Z" fill="#17998F" stroke="#17233F" stroke-width="4" stroke-linejoin="round"/><path d="M16.5 22 L22 12 L27.5 21 L22 25 Z" fill="#F7EEDB" stroke="#17233F" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div class="trap cond">The Mountain</div>
+      <div class="says hand">“It’s too big. I can’t.”</div>
+      <div class="arrow">→</div>
+      <div class="q">What’s the tiniest first step?<small>Level 1 before level 100. Like a video game.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ WRIGHT ═════════ -->
+<section id="wright">
+  <div class="left">
+    <h2 class="cond">Two brothers from a bike shop</h2>
+    <div class="chain">Birds fly <span>→</span> so flying is possible <span>→</span> so we can fly.</div>
+    <div class="end">A newspaper said it would take a million years. On <b>December 17, 1903</b>, Wilbur Wright flew <b>852 feet</b> in <b>59 seconds</b>.</div>
+  </div>
+  <div class="probs">
+    <div class="prob"><div class="p">Problem 1</div><h4 class="cond">Not enough wind at home</h4><div class="f">They checked weather records and found the windiest beach.</div></div>
+    <div class="prob"><div class="p">Problem 2</div><h4 class="cond">It was 700 miles away</h4><div class="f">They took a train and lived in a tent on the sand.</div></div>
+    <div class="prob"><div class="p">Problem 3</div><h4 class="cond">Nobody could steer</h4><div class="f">They watched birds turn, then tested 200 wing shapes.</div></div>
+    <div class="prob"><div class="p">Problem 4</div><h4 class="cond">Every engine was too heavy</h4><div class="f">So they built their own, with their mechanic, Charlie.</div></div>
+  </div>
+</section>
+
+<!-- ═════════ FOOTER ═════════ -->
+<section id="foot">
+  <div class="big display">DON’T WAIT TO BE PICKED. <i>GO FIRST.</i></div>
+  <div class="credit">Ideas from <b>George Mack’s</b> essay<br>“High Agency in 30 Minutes”<br><b>highagency.com</b></div>
+</section>
+
+<!-- stickers -->
+<div class="sticker hand" style="left:1452px; top:478px; width:214px; height:214px; background:var(--red); color:var(--paper); transform:rotate(9deg); font-size:32px;"><div>Be the one<br>your friends call<br>when they’re<br>stuck.</div></div>
+<div class="sticker hand" style="left:1466px; top:1338px; width:160px; height:160px; background:var(--teal); color:var(--paper); transform:rotate(-8deg); font-size:29px;"><div>Asking<br>for help<br>counts.</div></div>
+
+</body>
+</html>
