@@ -4,6 +4,8 @@
 [High Agency in 30 Minutes](https://www.highagency.com/) into kid words.
 `poster-2x.png` is the same thing as an image.
 
+- To print the poster: send `high-agency-poster.pdf` (18×24 in). If the shop asks for bleed, send `high-agency-poster-bleed.pdf` (18.25×24.25 in, trims to 18×24).
+- To print stickers: `stickers/sticker-sheet.pdf` is one letter-size sheet with all ten. `stickers/*.png` are the single stickers with clear backgrounds, sharp up to about 2 in.
 - Edit `poster.html`, then run `./build.sh` to rebuild the PDF and `preview.png`.
 - `gen.py` makes the paintings and stickers in `art/` (gpt-image through the LLM gateway; needs `BANKR_API_KEY` and `BANKR_BASE_URL`).
 - Fonts are from Google Fonts, OFL licensed.
