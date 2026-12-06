@@ -64,22 +64,24 @@ h1 .c s { text-decoration-thickness: 10px; text-decoration-color: var(--red); }
 #moon { position: absolute; left: 1596px; top: 250px; width: 70px; }
 #rocket { position: absolute; left: 1232px; top: 244px; width: 400px; transform: rotate(9deg); }
 
-#build { position: absolute; left: 96px; top: 712px; width: 1100px; }
+#build { position: absolute; left: 96px; top: 697px; width: 1100px; }
 h2 { font-size: 70px; line-height: .95; }
 .lede { font-size: 27px; font-weight: 500; margin-top: 8px; }
 #build .head { display: flex; align-items: baseline; gap: 20px; }
 #build h2 { font-size: 64px; white-space: nowrap; }
 #build .lede { margin: 0; font-size: 25px; white-space: nowrap; }
-.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 20px; }
+.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 16px; }
 .part { border-top: 10px solid; padding-top: 12px; }
 .part .tag { display: flex; align-items: center; gap: 12px; font-size: 21px; letter-spacing: .04em; }
 .part .n { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; align-items: center; justify-content: center; font-size: 24px; color: var(--ink); font-family: "Archivo"; font-weight: 900; }
 .part h3 { font-size: 39px; line-height: .95; margin-top: 9px; white-space: nowrap; }
 .part p { font-size: 22.5px; line-height: 1.25; margin-top: 7px; color: #E6E3F2; }
-#fuel { margin-top: 20px; height: 62px; border: 4px solid var(--yellow); border-radius: 12px; display: flex; align-items: center; gap: 16px; padding: 0 18px 0 0; overflow: hidden; }
-#fuel .tag { background: var(--yellow); color: var(--ink); align-self: stretch; display: flex; align-items: center; padding: 0 16px 3px; font-size: 22px; }
-#fuel b { font-size: 40px; color: var(--yellow); white-space: nowrap; }
-#fuel span { font-size: 23px; line-height: 1.1; }
+.tanks { display: flex; gap: 18px; margin-top: 16px; }
+.tank { height: 82px; border: 4px solid; border-radius: 12px; display: flex; overflow: hidden; background: rgba(12,18,48,.6); }
+.tank .tag { color: var(--ink); display: flex; align-items: center; padding: 0 14px 3px; font-size: 20px; text-align: center; line-height: 1.05; }
+.tank .txt { padding: 7px 18px 0 16px; white-space: nowrap; }
+.tank b { display: block; font-size: 37px; line-height: 1; }
+.tank span { display: block; font-size: 21px; margin-top: 4px; }
 
 /* ───────── CHEAT CODES ───────── */
 #codes { top: 1092px; height: 306px; background: linear-gradient(rgba(255,196,46,.45), rgba(255,196,46,.45)), url(art/tex-yellow.jpg) center/cover; }
@@ -158,7 +160,7 @@ h2 { font-size: 70px; line-height: .95; }
       <div class="part" style="border-color:var(--yellow)">
         <div class="tag px"><span class="n" style="background:var(--yellow)">2</span>Engine</div>
         <h3 class="cond">Start now</h3>
-        <p>Nothing moves until you light it. Try it, see what happens, fix it, try again.</p>
+        <p>Nothing moves until you light it. Try it. Every try teaches you something.</p>
       </div>
       <div class="part" style="border-color:var(--teal)">
         <div class="tag px"><span class="n" style="background:var(--teal)">3</span>Fins</div>
@@ -166,7 +168,10 @@ h2 { font-size: 70px; line-height: .95; }
         <p>You steer. “Everybody says so” isn’t a reason. Who says? How do they know? Go check.</p>
       </div>
     </div>
-    <div id="fuel"><div class="tag px">Fuel</div><b class="cond">Work hard.</b><span>The best rocket ever built goes nowhere on an empty tank.</span></div>
+    <div class="tanks">
+      <div class="tank" style="border-color:var(--yellow); flex: 0 0 410px"><div class="tag px" style="background:var(--yellow)">Fuel</div><div class="txt"><b class="cond" style="color:var(--yellow)">Fuel your body.</b><span>Eat well. Sleep. Move.</span></div></div>
+      <div class="tank" style="border-color:var(--red); flex: 1"><div class="tag px" style="background:var(--red)">Burn<br>time</div><div class="txt"><b class="cond" style="color:var(--red)">Work hard.</b><span>Someone is always smarter. Nobody has to outwork you.</span></div></div>
+    </div>
   </div>
 </section>
 
