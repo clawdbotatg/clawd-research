@@ -78,7 +78,7 @@ STICKERS = {
  "s-mouse": "a round field mouse dressed as a wizard, wearing a tall crooked patched sage-green pointed hat and cloak, holding a gnarled wooden staff taller than itself, stepping forward bravely off a mossy rock with wisps of fog around its feet, solemn face.",
  "s-frog": "a plump green frog wearing a draped blue toga like an ancient philosopher, one webbed finger raised high as if making a polite objection, the other hand open at its side, standing on a small stone pedestal, calm smug face.",
  "s-penguin": "a small chubby penguin in a tiny yellow hard hat hauling a big homemade red and white rocket on a sled with a rope over its shoulder, leaning far forward with effort, one sweat drop, determined face.",
- "s-raccoon": "a raccoon scientist in a tiny white lab coat with safety goggles pushed up on its forehead, fur singed and puffed out with soot, holding a cracked smoking glass beaker in one paw and happily writing on a clipboard with the other.",
+ "s-raccoon": "a raccoon scientist in a tiny white lab coat with safety goggles pushed up on its forehead, fur singed and puffed out with soot, big happy grin, a pencil tucked behind one ear. It has exactly two arms: its left paw holds up a cracked smoking glass beaker and its right paw hugs a clipboard against its chest. No other arms or hands.",
 }
 for k, v in STICKERS.items(): SCENES[k] = ("1024x1024", STICK + v)
 key = os.environ.get("BANKR_API_KEY") or os.environ["BANKR_API"]
