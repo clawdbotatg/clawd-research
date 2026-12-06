@@ -40,7 +40,7 @@ section { position: absolute; left: 0; width: 1728px; }
 
 /* ───────── SPACE (hero + rocket) ───────── */
 #space { top: 0; height: 1092px; background: #0C1230; color: var(--paper); z-index: 4; }
-#space .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+#space .bg { position: absolute; left: 84px; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; clip-path: inset(0 84px 0 0); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 220px); mask-image: linear-gradient(to right, transparent 0, #000 220px); }
 #space .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,14,40,.62) 0%, rgba(10,14,40,.34) 52%, rgba(10,14,40,0) 72%); }
 .badge { position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: var(--paper); border: 7px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 32px; box-shadow: 0 0 0 3px rgba(247,238,219,.55); }
 .star { position: absolute; border-radius: 50%; background: #fff; }
@@ -134,9 +134,9 @@ h2 { font-size: 70px; line-height: .95; }
 <section id="space">
   <img class="bg" src="art/hero.jpg">
   <div class="shade"></div>
-  <div class="badge" style="left:1294px; top:138px">1</div>
-  <div class="badge" style="left:1510px; top:900px">2</div>
-  <div class="badge" style="left:1606px; top:668px">3</div>
+  <div class="badge" style="left:1196px; top:104px">1</div>
+  <div class="badge" style="left:1592px; top:900px">2</div>
+  <div class="badge" style="left:1650px; top:660px">3</div>
 
   <h1 class="display"><span class="a">BE THE</span><span class="b">PLAYER.</span><span class="c">NOT THE NPC.</span></h1>
   <div class="sub">NPCs stand around and wait for things to happen. <em>Players make things happen.</em></div>
@@ -179,7 +179,7 @@ h2 { font-size: 70px; line-height: .95; }
   <div class="title cond">Six cheat codes<span class="px">(they work in real life)</span></div>
   <div class="grid">
     <div><div class="num px">Code 01</div><h3 class="cond">If it doesn’t break physics, it can be built.</h3><p>Self-landing rockets were “impossible” once.</p></div>
-    <div><div class="num px">Code 02</div><h3 class="cond">There’s no one right build.</h3><p>Same bricks, ten kids, ten different ships. Build yours.</p></div>
+    <div><div class="num px">Code 02</div><h3 class="cond">There’s no one right build.</h3><p>Same bricks, ten kids, ten ships. Build yours.</p></div>
     <div><div class="num px">Code 03</div><h3 class="cond">Grown-ups are making it up too.</h3><p>Nobody has the full manual. Not even us. You don’t need permission.</p></div>
     <div><div class="num px">Code 04</div><h3 class="cond">Nobody has to teach you.</h3><p>A 7-year-old learned business from YouTube. You can learn anything.</p></div>
     <div><div class="num px">Code 05</div><h3 class="cond">Weird is a superpower.</h3><p>Normal gets forgotten. The odd thing you love is what people remember.</p></div>
@@ -233,8 +233,7 @@ h2 { font-size: 70px; line-height: .95; }
   <div class="credit">Big ideas by <b>George Mack</b> · <b>highagency.com</b><br>Then your dad and Claude cooked.<span class="love hand">From Dad. I love you.</span></div>
 </section>
 
-<div class="meme" style="position:absolute; left:1196px; top:618px; width:340px; height:80px; transform:rotate(-14deg); z-index:5"><p class="b" style="font-size:31px; line-height:1.08">whatever happens,<br>i’ll figure it out</p></div>
-<div class="meme" style="position:absolute; left:880px; top:14px; width:200px; height:196px; z-index:5; transform:rotate(-3deg)"><img src="art/s-tap.png" style="top:0; height:158px"><p class="b" style="font-size:20px">glass half empty?<br>go fill it.</p></div>
+<div class="meme" style="position:absolute; left:1284px; top:616px; width:340px; height:80px; transform:rotate(-17deg); z-index:5"><p class="b" style="font-size:31px; line-height:1.08">whatever happens,<br>i’ll figure it out</p></div>
 <div class="meme" style="position:absolute; left:1432px; top:1376px; width:214px; height:222px; transform:rotate(4deg); z-index:5"><img src="art/s-coop.png" style="top:0; height:200px"><p class="b" style="font-size:20px">asking for help<br>is co-op mode</p></div>
 
 </body>

@@ -24,7 +24,7 @@ ART = {
 PAINT = ("Painterly digital illustration that looks like a soft, slightly smudged oil painting with visible brush strokes, "
  "rich detail and warm glowing light. No text, no letters, no numbers, no words, no watermark, no border. ")
 SCENES = {
- "hero": ("1536x1024", PAINT + "A wide deep-space scene. The left two thirds of the picture is calm, dark, nearly empty navy-indigo space "
+ "hero": ("3072x2048", PAINT + "A wide deep-space scene. The left two thirds of the picture is calm, dark, nearly empty navy-indigo space "
    "with only faint small stars and very soft nebula haze, because text will be placed there. In the right quarter of the picture only, a charming retro toy-like "
    "rocket flies upward with its nose pointing up and slightly to the left, and its flame trailing down toward the bottom right corner, so the whole "
    "rocket and all of its flame stay inside the right third of the picture and nothing bright enters the left two thirds. The rocket takes up most of the picture height: bright red pointed nose cone, cream-white body "
