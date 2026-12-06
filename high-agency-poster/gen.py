@@ -69,6 +69,7 @@ STICK = ("A die-cut vinyl sticker with a thick clean white border around the out
  "nothing outside the white border. One chubby character with big glossy eyes, full body, large, filling the picture: ")
 STICKERS = {
  "s-radio": "a green frog astronaut in a white space suit with a clear bubble helmet, holding a chunky handheld radio with a long antenna up to its helmet, mouth open calling for help, waving its other hand.",
+ "s-tap": "a small proud green chameleon in blue plumber overalls standing next to a big shiny brass water tap, turning its handle with both hands, clear water pouring from the tap into a drinking glass that is filling up, confident grin, thin golden halo ring above its head.",
  "s-fuel": "a happy pink axolotl in a small astronaut suit with the helmet off, hugging a huge orange carrot with green leaves and taking a big bite.",
  "s-work": "a determined little beaver with a welding mask pushed up on its forehead and a tool belt, gripping a big wrench in both paws mid-swing, one sweat drop, proud grin, a few sparks.",
  "s-coop": "a small green gecko lizard gamer wearing a big chunky gaming headset with a microphone, gripping a game controller with both hands, mouth open calling out to teammates, excited, leaning forward.",
