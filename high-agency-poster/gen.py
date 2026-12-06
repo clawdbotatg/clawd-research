@@ -42,6 +42,20 @@ SCENES = {
  "tex-red": ("1536x1024", PAINT + "An abstract background only: warm orange-red oil paint on canvas, soft broad brush strokes, a faint sunrise glow. "
    "Even and calm, low contrast, no objects at all."),
 }
+ICON = ("Painterly digital illustration that looks like a soft, slightly smudged oil painting, the kind used in "
+ "wholesome absurd internet memes. One small chubby animal character with big glossy dark eyes, drawn large so it fills most "
+ "of the picture, with a soft glowing halo and light rays behind it. Rich detail and warm lighting. Bold simple shapes that "
+ "still read when printed small. No text, no letters, no words, no watermark, no border. Square image. Subject: ")
+SCENES.update({
+ "coop": ("1024x1024", STYLE.format(bg="teal-green") + "a small green gecko lizard gamer sitting on a beanbag, wearing a big chunky gaming headset "
+   "with a microphone, gripping a game controller with both hands, mouth open calling out to its teammates, excited and focused, lit by the blue glow of a screen."),
+ "radio": ("1024x1024", ICON + "a green frog astronaut in a white space suit with a clear bubble helmet, standing on the dusty red surface of Mars, "
+   "holding a chunky handheld radio with a long antenna up to its helmet and calling for help, a small broken rocket smoking behind it, dark starry sky."),
+ "fuel": ("1024x1024", ICON + "a happy pink axolotl in a small astronaut suit with the helmet off, hugging a huge orange carrot and taking a big bite, "
+   "an apple and a glass of water beside it, warm golden yellow background."),
+ "work": ("1024x1024", ICON + "a determined little beaver in a welding mask pushed up on its forehead and a tool belt, tightening a bolt on a rocket fin "
+   "with a big wrench late at night, sparks flying, one sweat drop, proud grin, warm orange-red background."),
+})
 key = os.environ.get("BANKR_API_KEY") or os.environ["BANKR_API"]
 base = os.environ["BANKR_BASE_URL"]
 model = os.environ.get("IMG_MODEL", "gpt-image-2.6-sunburst")
