@@ -113,9 +113,9 @@ h2 { font-size: 70px; line-height: .95; }
 #memes { top: 1870px; height: 330px; z-index: 3; background: linear-gradient(rgba(106,75,240,.3), rgba(106,75,240,.3)), url(art/tex-purple.jpg) center/cover; }
 #memes .grid { position: absolute; left: 96px; right: 100px; top: 8px; display: grid; grid-template-columns: 1fr 1fr 390px 1fr 1fr; gap: 26px; }
 .meme { height: 312px; position: relative; }
-.meme img { position: absolute; left: 50%; top: 12px; height: 294px; transform: translateX(-50%); filter: drop-shadow(5px 6px 0 rgba(12,18,48,.5)); }
-.duo img { height: 216px; top: 58px; } .duo p.t { top: 10px; }
-.meme p { position: absolute; left: 6px; right: 6px; text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 24.5px; line-height: 1.04; letter-spacing: .025em; color: #fff; -webkit-text-stroke: 4.5px #14110F; paint-order: stroke fill; }
+.meme img { position: absolute; left: 50%; top: -14px; height: 294px; transform: translateX(-50%); filter: drop-shadow(5px 6px 0 rgba(12,18,48,.5)); }
+.duo img { height: 228px; top: 2px; } .meme.duo p.l, .meme.duo p.r { bottom: 27px; }
+.meme p { position: absolute; left: -16px; right: -16px; text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 23px; line-height: 1.06; letter-spacing: .025em; color: #fff; -webkit-text-stroke: 4.5px #14110F; paint-order: stroke fill; }
 .duo p { font-size: 19.5px; white-space: nowrap; left: -30px; right: -30px; } .duo p.l { right: 50%; } .duo p.r { left: 50%; }
 .meme p.t { top: 0; } .meme p.b { bottom: 0; }
 
@@ -222,11 +222,11 @@ h2 { font-size: 70px; line-height: .95; }
 <!-- ═════════ MEME CARDS ═════════ -->
 <section id="memes">
   <div class="grid">
-    <div class="meme" style="transform:rotate(-1.2deg)"><img src="art/s-mouse.png"><p class="t">you must learn<br>to proceed</p><p class="b">without certainty</p></div>
-    <div class="meme" style="transform:rotate(1.0deg)"><img src="art/s-frog.png"><p class="t">“everybody says so”</p><p class="b">is not a reason</p></div>
-    <div class="meme duo" style="transform:rotate(-0.7deg)"><img src="art/s-scared.png" style="left:25%"><img src="art/s-calm.png" style="left:75%"><p class="t l">waiting for it<br>to break</p><p class="t r">whatever breaks,<br>i can fix it</p><p class="b">same ship. same alarms. calm wins.</p></div>
-    <div class="meme" style="transform:rotate(1.2deg)"><img src="art/s-penguin.png"><p class="t">it was hard</p><p class="b">i did it anyway</p></div>
-    <div class="meme" style="transform:rotate(-1.0deg)"><img src="art/s-raccoon.png"><p class="t">it blew up</p><p class="b">now i have data</p></div>
+    <div class="meme" style="transform:rotate(-1.2deg)"><img src="art/s-mouse.png"><p class="b">you must learn to proceed<br>without certainty</p></div>
+    <div class="meme" style="transform:rotate(1.0deg)"><img src="art/s-frog.png"><p class="b">“everybody says so”<br>is not a reason</p></div>
+    <div class="meme duo" style="transform:rotate(-0.7deg)"><img src="art/s-scared.png" style="left:25%"><img src="art/s-calm.png" style="left:75%"><p class="b l">waiting for it<br>to break</p><p class="b r">whatever breaks,<br>i can fix it</p><p class="b">same ship. same alarms. calm wins.</p></div>
+    <div class="meme" style="transform:rotate(1.2deg)"><img src="art/s-penguin.png"><p class="b">it was hard<br>i did it anyway</p></div>
+    <div class="meme" style="transform:rotate(-1.0deg)"><img src="art/s-raccoon.png"><p class="b">it blew up<br>now i have data</p></div>
   </div>
 </section>
 
@@ -238,7 +238,7 @@ h2 { font-size: 70px; line-height: .95; }
 </section>
 
 <div class="meme" style="position:absolute; left:940px; top:2px; width:224px; height:226px; transform:rotate(-4deg); z-index:5"><img src="art/s-pilot.png" style="top:0; height:206px"><p class="b" style="font-size:20px">whatever happens,<br>i’ll figure it out</p></div>
-<div class="meme" style="position:absolute; left:690px; top:392px; width:520px; height:112px; z-index:5"><img src="art/s-tap.png" style="left:auto; right:-8px; top:-66px; height:146px; transform:none"><p class="t" style="top:18px; right:150px; left:0; text-align:left; font-size:27px; line-height:1.15">glass half empty?<br><span style="color:var(--yellow)">go fill it.</span></p></div>
+<div class="meme" style="position:absolute; left:1040px; top:296px; width:200px; height:176px; z-index:5"><img src="art/s-tap.png" style="top:0; height:138px"><p class="b" style="font-size:20px">glass half empty?<br>go fill it.</p></div>
 <div class="meme" style="position:absolute; left:1432px; top:1376px; width:214px; height:222px; transform:rotate(4deg); z-index:5"><img src="art/s-coop.png" style="top:0; height:200px"><p class="b" style="font-size:20px">asking for help<br>is co-op mode</p></div>
 
 </body>
