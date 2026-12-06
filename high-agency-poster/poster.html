@@ -39,9 +39,12 @@ body {
 section { position: absolute; left: 0; width: 1728px; }
 
 /* ───────── SPACE (hero + rocket) ───────── */
-#space { top: 0; height: 1092px; background: radial-gradient(1200px 900px at 78% 38%, #24307A 0%, #141C45 45%, #0C1230 100%); color: var(--paper); overflow: hidden; }
+#space { top: 0; height: 1092px; background: #0C1230; color: var(--paper); overflow: hidden; }
+#space .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+#space .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,14,40,.62) 0%, rgba(10,14,40,.34) 52%, rgba(10,14,40,0) 72%); }
+.badge { position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: var(--paper); border: 7px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 32px; box-shadow: 0 0 0 3px rgba(247,238,219,.55); }
 .star { position: absolute; border-radius: 50%; background: #fff; }
-.kicker { position: absolute; left: 96px; top: 56px; font-size: 30px; letter-spacing: .14em; }
+.kicker { position: absolute; left: 96px; top: 56px; font-size: 28px; letter-spacing: .14em; }
 .kicker b { background: var(--yellow); color: var(--ink); padding: 6px 16px 5px; margin-right: 14px; letter-spacing: .14em; }
 h1 { position: absolute; left: 90px; top: 104px; line-height: .92; }
 h1 .a { font-size: 118px; display: block; }
@@ -51,8 +54,8 @@ h1 .c s { text-decoration-thickness: 10px; text-decoration-color: var(--red); }
 .sub { position: absolute; left: 96px; top: 494px; font-size: 30px; font-weight: 600; white-space: nowrap; }
 .sub em { font-style: normal; color: var(--yellow); }
 
-#mars { position: absolute; left: 96px; top: 554px; width: 1080px; height: 130px; border: 4px solid var(--red); border-radius: 16px; background: rgba(12,18,48,.72); padding: 14px 22px 0 138px; }
-#mars svg { position: absolute; left: 22px; top: 15px; width: 96px; }
+#mars { position: absolute; left: 96px; top: 554px; width: 1080px; height: 130px; border: 4px solid var(--red); border-radius: 16px; background: rgba(12,18,48,.78); padding: 14px 22px 0 138px; }
+#mars img { position: absolute; left: 22px; top: 13px; width: 98px; height: 98px; border-radius: 50%; object-fit: cover; transform: scale(1.0); }
 #mars .lab { font-size: 19px; color: var(--red); letter-spacing: .03em; }
 #mars .q { font-size: 31px; font-weight: 800; line-height: 1.18; margin-top: 4px; white-space: nowrap; }
 #mars .q em { font-style: normal; color: var(--yellow); }
@@ -79,7 +82,7 @@ h2 { font-size: 70px; line-height: .95; }
 #fuel span { font-size: 23px; line-height: 1.1; }
 
 /* ───────── CHEAT CODES ───────── */
-#codes { top: 1092px; height: 306px; background: var(--yellow); }
+#codes { top: 1092px; height: 306px; background: linear-gradient(rgba(255,196,46,.45), rgba(255,196,46,.45)), url(art/tex-yellow.jpg) center/cover; }
 #codes .title { position: absolute; left: 96px; top: 22px; font-size: 46px; }
 #codes .title span { font-size: 24px; margin-left: 16px; letter-spacing: .04em; vertical-align: 6px; }
 #codes .grid { position: absolute; left: 96px; right: 96px; top: 82px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; }
@@ -88,7 +91,7 @@ h2 { font-size: 70px; line-height: .95; }
 #codes p { font-size: 22px; line-height: 1.24; margin-top: 7px; font-weight: 500; }
 
 /* ───────── DEBUG ───────── */
-#debug { top: 1398px; height: 472px; }
+#debug { top: 1398px; height: 472px; background: linear-gradient(rgba(247,238,219,.35), rgba(247,238,219,.35)), url(art/tex-cream.jpg) center/cover; }
 #debug .head { position: absolute; left: 96px; top: 22px; right: 96px; display: flex; align-items: baseline; gap: 24px; }
 #debug .head .lede { margin: 0; font-size: 28px; }
 .term { position: absolute; left: 96px; right: 96px; top: 96px; background: var(--space); border-radius: 18px; color: var(--paper); overflow: hidden; box-shadow: 8px 8px 0 var(--purple); }
@@ -104,7 +107,7 @@ h2 { font-size: 70px; line-height: .95; }
 .row .q small { display: block; font-size: 20.5px; font-weight: 500; margin-top: 2px; color: #C9CCE6; }
 
 /* ───────── MEME CARDS ───────── */
-#memes { top: 1870px; height: 330px; background: var(--purple); }
+#memes { top: 1870px; height: 330px; background: linear-gradient(rgba(106,75,240,.3), rgba(106,75,240,.3)), url(art/tex-purple.jpg) center/cover; }
 #memes .grid { position: absolute; left: 96px; right: 100px; top: 26px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
 .meme { height: 276px; border-radius: 8px; box-shadow: 7px 7px 0 var(--ink); position: relative; overflow: hidden; background: #ccc; }
 .meme img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -112,7 +115,7 @@ h2 { font-size: 70px; line-height: .95; }
 .meme p.t { top: 9px; } .meme p.b { bottom: 10px; }
 
 /* ───────── FOOTER ───────── */
-#foot { top: 2200px; height: 104px; background: var(--red); color: var(--paper); }
+#foot { top: 2200px; height: 104px; background: linear-gradient(rgba(226,58,34,.78), rgba(226,58,34,.78)), url(art/tex-red.jpg) center/cover; color: var(--paper); }
 #foot .big i { font-style: normal; color: var(--yellow); }
 #foot .big { position: absolute; left: 96px; top: 29px; font-size: 45px; line-height: 1; white-space: nowrap; }
 #foot .btn { position: absolute; left: 912px; top: 23px; background: var(--yellow); color: var(--ink); font-size: 26px; padding: 11px 16px 15px; box-shadow: 6px 6px 0 var(--ink); white-space: nowrap; }
@@ -128,50 +131,18 @@ h2 { font-size: 70px; line-height: .95; }
 
 <!-- ═════════ SPACE ═════════ -->
 <section id="space">
-  <div id="stars"></div>
+  <img class="bg" src="art/hero.jpg">
+  <div class="shade"></div>
+  <div class="badge" style="left:1294px; top:138px">1</div>
+  <div class="badge" style="left:1478px; top:800px">2</div>
+  <div class="badge" style="left:1600px; top:566px">3</div>
 
-  <svg id="planet" viewBox="0 0 250 170">
-    <ellipse cx="125" cy="88" rx="118" ry="26" fill="none" stroke="#FFC42E" stroke-width="9" transform="rotate(-14 125 88)"/>
-    <path d="M63 88 A62 62 0 0 1 187 88 L187 60 L63 60 Z" fill="none"/>
-    <circle cx="125" cy="88" r="62" fill="#6A4BF0"/>
-    <path d="M70 62 Q125 40 178 58 M64 92 Q125 74 186 90 M76 120 Q125 106 174 118" stroke="#8E76FF" stroke-width="9" fill="none" stroke-linecap="round"/>
-    <path d="M12 116 Q 60 122 125 108 T 238 60" fill="none" stroke="#FFC42E" stroke-width="9" stroke-linecap="round"/>
-  </svg>
-  <svg id="moon" viewBox="0 0 70 70"><circle cx="35" cy="35" r="32" fill="#D9D3C2"/><circle cx="24" cy="26" r="7" fill="#BDB6A3"/><circle cx="44" cy="44" r="10" fill="#BDB6A3"/><circle cx="47" cy="20" r="4" fill="#BDB6A3"/></svg>
-
-  <!-- ROCKET -->
-  <svg id="rocket" viewBox="0 0 400 830">
-    <path d="M140 598 Q120 700 200 826 Q280 700 260 598 Z" fill="#FF5436"/>
-    <path d="M160 598 Q150 680 200 770 Q250 680 240 598 Z" fill="#FFC42E"/>
-    <path d="M178 598 Q174 650 200 700 Q226 650 222 598 Z" fill="#FFF3C4"/>
-    <path d="M132 420 Q52 480 44 612 L132 566 Z" fill="#2BD4C4"/>
-    <path d="M268 420 Q348 480 356 612 L268 566 Z" fill="#2BD4C4"/>
-    <path d="M268 420 Q348 480 356 612 L318 592 Q312 500 268 452 Z" fill="#1FA89B"/>
-    <path d="M158 566 L242 566 L262 612 L138 612 Z" fill="#8089B8"/>
-    <path d="M214 566 L242 566 L262 612 L226 612 Z" fill="#636CA0"/>
-    <path d="M130 210 L270 210 L270 572 L130 572 Z" fill="#F7EEDB"/>
-    <path d="M232 210 L270 210 L270 572 L232 572 Z" fill="#DDD0B4"/>
-    <rect x="130" y="408" width="140" height="22" fill="#FF5436"/>
-    <rect x="130" y="446" width="140" height="10" fill="#0C1230"/>
-    <path d="M192 470 L208 470 L212 600 L188 600 Z" fill="#2BD4C4"/>
-    <path d="M130 212 Q130 84 200 16 Q270 84 270 212 Z" fill="#FF5436"/>
-    <path d="M232 212 Q250 120 200 16 Q270 84 270 212 Z" fill="#D9412A"/>
-    <circle cx="200" cy="304" r="50" fill="#0C1230"/>
-    <circle cx="200" cy="304" r="37" fill="#6A4BF0"/>
-    <path d="M176 292 Q186 276 204 274" stroke="#B9A9FF" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <g font-family="Archivo" font-weight="900" font-size="36" text-anchor="middle">
-      <circle cx="200" cy="146" r="33" fill="#0C1230"/><circle cx="200" cy="146" r="26" fill="#F7EEDB"/><text x="200" y="159" fill="#0C1230">1</text>
-      <circle cx="200" cy="672" r="33" fill="#0C1230"/><circle cx="200" cy="672" r="26" fill="#F7EEDB"/><text x="200" y="685" fill="#0C1230">2</text>
-      <circle cx="318" cy="540" r="33" fill="#0C1230"/><circle cx="318" cy="540" r="26" fill="#F7EEDB"/><text x="318" y="553" fill="#0C1230">3</text>
-    </g>
-  </svg>
-
-  <div class="kicker cond"><b>How to be high agency</b>A field guide for kids who build things</div>
+  <div class="kicker cond"><b>How to be high agency</b>For kids who build things</div>
   <h1 class="display"><span class="a">BE THE</span><span class="b">PLAYER.</span><span class="c">NOT THE NPC.</span></h1>
   <div class="sub">NPCs stand around and wait for things to happen. <em>Players make things happen.</em></div>
 
   <div id="mars">
-    <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#FF5436"/><circle cx="34" cy="34" r="9" fill="#D9412A"/><circle cx="62" cy="56" r="13" fill="#D9412A"/><circle cx="36" cy="66" r="6" fill="#D9412A"/><path d="M48 4 A44 44 0 0 1 48 92 A60 60 0 0 0 48 4" fill="#B93421" opacity=".55"/></svg>
+    <img src="art/mars.jpg">
     <div class="lab px">The one-call test</div>
     <div class="q">Your ship breaks down on Mars. You get one radio call.<br>Who do you call? <em>Be the kid they would call.</em></div>
   </div>
@@ -259,16 +230,5 @@ h2 { font-size: 70px; line-height: .95; }
 
 <div class="sticker hand" style="left:1456px; top:1340px; width:176px; height:176px; background:var(--teal); color:var(--ink); transform:rotate(8deg); font-size:29px;"><div>Asking<br>for help is<br>co-op mode.</div></div>
 
-<script>
-// seeded stars
-let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-const box = document.getElementById('stars');
-for (let i = 0; i < 170; i++) {
-  const d = document.createElement('div'); d.className = 'star';
-  const r = rnd() < .12 ? 5 : rnd() < .4 ? 3.5 : 2.2;
-  d.style.cssText = `left:${rnd()*1728}px;top:${rnd()*1092}px;width:${r}px;height:${r}px;opacity:${.35 + rnd()*.6}`;
-  box.appendChild(d);
-}
-</script>
 </body>
 </html>

@@ -21,12 +21,34 @@ ART = {
  "raccoon": ("warm cream-yellow", "a raccoon scientist in a tiny white lab coat with safety goggles pushed up on its forehead, fur "
    "singed and puffed out with soot, holding a cracked smoking glass beaker in one paw and happily writing notes on a clipboard with the other."),
 }
+PAINT = ("Painterly digital illustration that looks like a soft, slightly smudged oil painting with visible brush strokes, "
+ "rich detail and warm glowing light. No text, no letters, no numbers, no words, no watermark, no border. ")
+SCENES = {
+ "hero": ("1536x1024", PAINT + "A wide deep-space scene. The left two thirds of the picture is calm, dark, nearly empty navy-indigo space "
+   "with only faint small stars and very soft nebula haze, because text will be placed there. In the right quarter of the picture only, a charming retro toy-like "
+   "rocket flies upward with its nose pointing up and slightly to the left, and its flame trailing down toward the bottom right corner, so the whole "
+   "rocket and all of its flame stay inside the right third of the picture and nothing bright enters the left two thirds. The rocket takes up most of the picture height: bright red pointed nose cone, cream-white body "
+   "with one round purple porthole window and a thin red stripe, three teal fins, and a long bright yellow-orange flame with a soft halo of "
+   "light and radiating rays glowing behind the rocket. Near the top, just left of the rocket, a small purple ringed planet with a golden ring. "
+   "A small pale cratered moon near the top right corner."),
+ "mars": ("1024x1024", PAINT + "The planet Mars as a perfect sphere seen from space, rusty red-orange with darker craters and a pale polar cap, "
+   "softly lit from the upper left. The planet fills the frame, touching all four edges. Plain black background in the corners."),
+ "tex-yellow": ("1536x1024", PAINT + "An abstract background only: warm golden yellow oil paint on canvas, soft broad brush strokes, with a faint "
+   "glow in the center and gentle radiating light rays. Even and calm, low contrast, no objects at all."),
+ "tex-purple": ("1536x1024", PAINT + "An abstract background only: rich violet-purple oil paint on canvas, soft broad brush strokes, faint tiny stars and "
+   "gentle radiating light rays from the center. Even and calm, low contrast, no objects at all."),
+ "tex-cream": ("1536x1024", PAINT + "An abstract background only: warm cream and pale parchment oil paint on canvas, soft broad brush strokes, very subtle "
+   "warm glow. Even and calm, very low contrast, no objects at all."),
+ "tex-red": ("1536x1024", PAINT + "An abstract background only: warm orange-red oil paint on canvas, soft broad brush strokes, a faint sunrise glow. "
+   "Even and calm, low contrast, no objects at all."),
+}
 key = os.environ.get("BANKR_API_KEY") or os.environ["BANKR_API"]
 base = os.environ["BANKR_BASE_URL"]
 model = os.environ.get("IMG_MODEL", "gpt-image-2.6-sunburst")
-for name in (sys.argv[1:] or ART):
-    bg, subj = ART[name]
-    body = json.dumps({"model": model, "prompt": STYLE.format(bg=bg) + subj, "size": "1024x1024", "n": 1}).encode()
+for name in (sys.argv[1:] or list(ART) + list(SCENES)):
+    if name in SCENES: size, prompt = SCENES[name]
+    else: bg, subj = ART[name]; size, prompt = "1024x1024", STYLE.format(bg=bg) + subj
+    body = json.dumps({"model": model, "prompt": prompt, "size": size, "n": 1}).encode()
     req = urllib.request.Request(base + "/images/generations", body, {"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "curl/8"})
     try:
         d = json.load(urllib.request.urlopen(req, timeout=300))
