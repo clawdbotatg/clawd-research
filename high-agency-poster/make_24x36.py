@@ -37,6 +37,6 @@ h1 { top: 122px; }
 #memes .meme img { height: 342px; top: -16px; }
 #memes .meme p { font-size: 24px; }
 #foot { top: 2460px; height: 132px; }
-#foot .big { top: 43px; } #foot .btn { top: 37px; } #foot .credit { top: 27px; }
+#foot .big { top: 43px; } #foot .btn { top: 37px; } #foot .credit { top: 54px; }
 </style>''')
 open('poster-24x36.html', 'w').write(s)
