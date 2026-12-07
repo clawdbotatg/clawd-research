@@ -12,3 +12,7 @@
 - Fonts are from Google Fonts, OFL licensed.
 
 ![preview](preview.png)
+
+## Art resolution
+
+Art is upscaled 4x with Real-ESRGAN (`realesrgan-x4plus`) so it prints sharp: hero 7200 px wide, poster stickers 1440 px, single stickers 1600 px.
