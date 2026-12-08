@@ -1,0 +1,81 @@
+# Getting good work out of Qwen 4
+
+Goal: Qwen 4 on a Mac building small frontends and dapps on demand.
+ethevals is the test bed. This file lists what broke, why, and the fix.
+Add to it every time something new shows up.
+
+Setup: Qwen4-35B-A3B BF16, llama.cpp on an M3 Max (128 GB), OpenCode as the agent.
+
+## What we know
+
+### 1. Tools matter more than anything
+Bare model: 63 of 88 graded on the old ethevals, building 6/25.
+Same model inside OpenCode: 77/100, building 15/25.
+It can't build without a shell and files. Always run it in an agent.
+
+### 2. The agent must know the context size
+OpenCode didn't know Qwen's limit, so it never compacted. Every long task
+filled the 131k context and died (`"reason":"length"`). Three of three hard
+tasks failed this way.
+Fix: set `limit: {context: 131072, output: 16384}` on the model in the
+OpenCode config. Still to confirm on a live run.
+
+### 3. One job at a time
+The server gives about 45 tokens a second in total. Four parallel slots
+means four jobs at a quarter speed, and they time out.
+Fix: concurrency 1.
+
+### 4. Kill the whole agent on timeout
+A timed-out OpenCode session kept generating in OpenCode's background
+service and starved the next jobs.
+Fix: `opencode run --standalone`, and kill the process group on timeout.
+
+### 5. It thinks a long time
+A low output cap gives an empty reply. 16k was too low for the bare model;
+40k worked.
+
+### 6. It rambles when stuck
+On an unfamiliar contract it wrote pages of "Hmm, wait, hold on" guessing
+what the contract was, instead of reading the code or searching. One hard
+task used 1.9M input tokens over 34 steps and still failed.
+No fix yet. See ideas below.
+
+### 7. It did not search the web
+In the three hard tasks it made zero web searches with search allowed.
+Frontier models pass these same tasks. Not yet known if a nudge in the
+prompt fixes it.
+
+### 8. Web search needs a provider
+OpenCode cancels searches unless a provider is picked.
+Fix: `"websearch": {"provider": "exa"}` plus `permission.websearch: allow`.
+
+### 9. `yarn install` can crash OpenCode
+The file watcher fell over on node_modules ("Events were dropped by the kernel").
+Fix: ignore `node_modules`, `.yarn`, `.next`, `cache`, `artifacts` in the
+watcher config.
+
+### 10. It is slow on hard tasks
+Hard on-chain tasks: 30 to 45 minutes each. Frontier models: 2.5 to 17
+minutes median. Easy concept questions: 4 to 6 minutes.
+
+### 11. Where it is weak
+Old ethevals with tools: concepts 24/25, transactions 21/25, security 17/25,
+building 15/25. Building full dapps is the weakest area, and one build ran
+out the 60 minute limit. That is the area we care about most.
+
+## Ideas to try (not tested)
+
+- Pre-installed project templates, so no time or context goes to `yarn install`.
+- Small scoped tasks: one page or one contract per run, not a whole dapp.
+- Hand it the ABIs and addresses up front so it doesn't guess.
+- A skills file (ethskills) with the standard patterns. It helped Haiku.
+- A prompt line: "if you don't recognize something, read the source or search".
+- Cap thinking per step to stop the rambling.
+- Prune old tool output earlier than full compaction.
+- Compare a bigger context (262k) against compaction at 131k.
+
+## Files
+
+- `serve.sh` starts the server. `run-harbor.sh` runs the ethevals.com board.
+- Run logs: `harbor.log`, `harbor-run.log`.
+- Board results: `projects/ethevals-buidlguidl/results/qwen4/`.
