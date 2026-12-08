@@ -70,6 +70,16 @@ Old ethevals with tools: concepts 24/25, transactions 21/25, security 17/25,
 building 15/25. Building full dapps is the weakest area, and one build ran
 out the 60 minute limit. That is the area we care about most.
 
+### 12. More time does not fix a wrong approach
+Same hard task (move an ENS name to a Safe), three runs: 36 min, 30 min, and
+200 min with compaction. All failed the same way: the Safe never got the
+name. In the long run it compacted 5+ times and kept circling (looking up
+function selectors, retrying). Frontier models pass this in under 17 minutes.
+Compaction keeps it alive but also lets it loop forever on tasks with no
+time limit. Fix: a hard cap per task (`trial-cap.sh`, 60 minutes).
+Lesson for dapps: cap the time, and if it hasn't landed by then, restart
+with a narrower task instead of waiting.
+
 ## Ideas to try (not tested)
 
 - Pre-installed project templates, so no time or context goes to `yarn install`.
