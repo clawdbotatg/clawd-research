@@ -80,6 +80,23 @@ time limit. Fix: a hard cap per task (`trial-cap.sh`, 60 minutes).
 Lesson for dapps: cap the time, and if it hasn't landed by then, restart
 with a narrower task instead of waiting.
 
+## Local frontend tests
+
+Goal: Qwen alone, fully local, builds a frontend on demand. A smart model
+may prepare the kit ahead of time, never during a build.
+
+### Test 1 (12-08): one page in a ready project. Passed in 2 min 39 s.
+Setup: fresh `create-eth` (foundry), dependencies installed, local chain
+running, YourContract deployed. Scaffold-ETH ships `AGENTS.md` and 8 skills.
+Prompt: read AGENTS.md and follow it closely; add /greeting that shows the
+greeting and counter, sets a new greeting, shows the connected address;
+run the typecheck; don't install or start anything.
+Result: one file, right hooks (`useScaffoldReadContract`,
+`useScaffoldWriteContract`), typecheck clean, page loads, and the button
+changed the greeting on chain (checked in a browser and with `cast`).
+27 tool calls. Not yet known which part helped most (ready project,
+AGENTS.md, or the small task); test each on and off.
+
 ## Ideas to try (not tested)
 
 - Pre-installed project templates, so no time or context goes to `yarn install`.
