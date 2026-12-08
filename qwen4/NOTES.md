@@ -17,8 +17,15 @@ It can't build without a shell and files. Always run it in an agent.
 OpenCode didn't know Qwen's limit, so it never compacted. Every long task
 filled the 131k context and died (`"reason":"length"`). Three of three hard
 tasks failed this way.
-Fix: set `limit: {context: 131072, output: 16384}` on the model in the
-OpenCode config. Still to confirm on a live run.
+First try: `limit: {context: 131072, output: 16384}`. Not enough. OpenCode
+then compacts at 115k (context minus output), and it only checks between
+steps. One step went from 107k to 131k (24k of rambling output) and died
+before any check.
+Second try: `limit: {context: 131072, input: 100000, output: 32768}`.
+With `input` set, OpenCode 1.18 compacts at input minus 20k = 80k, which
+leaves 50k of room for one bad step. Confirmed 12-08: it compacted at 83k
+and kept working.
+Rule: leave room for the biggest single step, not the average one.
 
 ### 3. One job at a time
 The server gives about 45 tokens a second in total. Four parallel slots
