@@ -2,3 +2,4 @@ overnight*.log
 server-overnight.log
 preflight.log
 ethevals-bare-partial.json
+overnight-result-truncated.json.bak
