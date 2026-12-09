@@ -97,6 +97,38 @@ changed the greeting on chain (checked in a browser and with `cast`).
 27 tool calls. Not yet known which part helped most (ready project,
 AGENTS.md, or the small task); test each on and off.
 
+### Test 2 (12-08): the Instant Wallet apps, graded. Bench: `clawdbotatg/ephemeral-frontends`
+Qwen writes one file on a fixed kit; the app is opened in a test wallet on a
+fork and graded step by step. Full write-up: that repo's `FINDINGS.md`.
+
+What Qwen needs, in order of how much it mattered:
+
+1. **Facts it can search.** With facts in the prompt: 8 of 8 apps pass. With
+   only read/abi tools: 2 of 8. With a searchable notes library (`lookup`):
+   6 of 8, and nobody has to know the app ahead of time.
+2. **A way to try a transaction** (`simulate`): shows what the wallet ends up
+   with. Fixed Stake (it got stETH, wanted wstETH).
+3. **A clean chat for writing** (split): research with tools into notes, then
+   write the app in a new chat with only the notes. Borrow: 5/7, timeout,
+   1/7 in one chat; 7/7 split. A Uniswap swap with no notes at all: 6/6 in
+   4.9 min.
+4. **A look at its own page**: the page's text beside what the wallet holds.
+   Catches wrong decimals (`formatUnits(v, 4)` showed 5 ETH as 5e14).
+5. **A tool budget**: given 40 calls it uses 40, then writes a tool call as
+   text. 30 before the first answer, 10 after each report, a warning at 5.
+6. **Tools that answer plainly**: "not an address, 43 characters, do not
+   retype"; "you asked this twice already"; "not a view function, use
+   simulate". Vague errors make it loop.
+7. **No false alarms.** One wrong hint from our checker (zero address = "no
+   contract") cost two 20-minute runs.
+
+Habits seen: mangles 40-digit addresses when retyping; imports `useQuery`
+from wagmi; writes endless zeros when asked for long hex (server answers 500).
+
+Scaffold-ETH 2 vs a small Vite kit (same facts, one run each): about even on
+Send, Wrap, Stake. SE2 builds take a minute instead of seconds, and it
+invented one hook. Not yet compared on apps that need a batch.
+
 ## Ideas to try (not tested)
 
 - Pre-installed project templates, so no time or context goes to `yarn install`.
