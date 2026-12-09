@@ -145,3 +145,20 @@ invented one hook. Not yet compared on apps that need a batch.
 - `serve.sh` starts the server. `run-harbor.sh` runs the ethevals.com board.
 - Run logs: `harbor.log`, `harbor-run.log`.
 - Board results: `projects/ethevals-buidlguidl/results/qwen4/`.
+
+## Test 3 (12-09): pass rates, and what was eating the time
+
+Nine apps, no cheat sheet. Before: 4 apps passed 3/3, ENS and earn 0/3. After the fixes below: 8 apps 2/2,
+ENS 1/2 (6/7 and 7/7). Full table: `ephemeral-frontends/FINDINGS.md`.
+
+- **Cap its thinking.** One reply thought 14 minutes and answered nothing. Send `thinking_budget_tokens: 4000`
+  with each request (llama-server). `reasoning_budget` in the request does nothing.
+- **Let it fix with small edits.** Rewriting a 16 KB file costs 2–4 minutes per fix. SEARCH/REPLACE blocks: under
+  a minute. Its blocks matched every time. Put the whole new file back in the chat after applying them.
+- **Do not fight type errors.** After two rounds, build without the type check and let the running app be judged.
+- **Never keep a broken tool call in the chat.** llama-server refuses every later request (500). Replace the
+  arguments with `{}`.
+- **Give the writer the source notes, not only its own summary.** Its research notes drop steps.
+- **Never leave a value to be worked out.** It turned `BigInt("0x" + "1".repeat(64))` into `2n ** 64n - 1n`,
+  twice. Name the constant, say what it is and what it is not.
+- **Let it try flows with a wait.** A clock option in the simulator; it used it unprompted.
